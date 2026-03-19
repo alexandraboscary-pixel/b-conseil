@@ -1,0 +1,2522 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calmedica — Project Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=DM+Sans:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#36b0b6;--teal2:#2a9198;--teal3:#1d727a;--tealL:#e6f7f8;--tealM:#b2dfe1;
+  --fire:#fb4e14;--fireL:#fff2ee;
+  --bg:#fff;--bg2:#f1f2f4;--bg3:#e4e6ea;
+  --border:#dcdfe4;--border2:#c0c4cc;
+  --text:#172b4d;--muted:#626f86;--muted2:#8c9bab;
+  --ok:#1f845a;--okL:#dcfce7;--warn:#a54800;--warnL:#fff3e0;
+  --danger:#c9372c;--dangerL:#ffecea;
+  --font:'DM Sans',sans-serif;--display:'Poppins',sans-serif;--mono:'DM Mono',monospace;
+  --r:8px;--rl:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg2);color:var(--text);font-family:var(--font);font-size:14px;min-height:100vh;}
+
+/* LOGIN */
+.login-page{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f6f7f9;}
+.login-card{background:#fff;border-radius:20px;padding:44px 48px;width:420px;box-shadow:0 4px 24px rgba(9,30,66,.08),0 0 0 1px rgba(9,30,66,.06);}
+.login-logo{display:flex;flex-direction:column;align-items:center;gap:14px;margin-bottom:36px;text-align:center;}
+.login-mark{width:52px;height:52px;background:var(--teal);border-radius:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(54,176,182,.3);}
+.login-mark svg{width:24px;height:24px;fill:#fff;}
+.login-brand{font-family:var(--display);font-size:22px;font-weight:700;color:var(--text);letter-spacing:-.4px;}
+.login-brand span{color:var(--teal);}
+.login-tagline{font-size:13px;color:var(--muted);margin-top:-8px;}
+.lf{margin-bottom:16px;}
+.lf label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:6px;}
+.lf input{width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:var(--r);font-family:var(--font);font-size:14px;color:var(--text);outline:none;transition:all .15s;background:#fafbfc;}
+.lf input:focus{border-color:var(--teal);background:#fff;box-shadow:0 0 0 3px rgba(54,176,182,.1);}
+.btn-login{width:100%;padding:13px;background:var(--teal);color:#fff;border:none;border-radius:var(--r);font-family:var(--display);font-size:15px;font-weight:700;cursor:pointer;transition:all .15s;margin-bottom:0;letter-spacing:.2px;}
+.btn-login:hover{background:var(--teal2);box-shadow:0 4px 12px rgba(54,176,182,.3);}
+.login-err{color:var(--danger);font-size:12.5px;margin-bottom:14px;display:none;padding:9px 12px;background:var(--dangerL);border-radius:var(--r);border:1px solid rgba(201,55,44,.15);}
+.forgot-link{display:block;text-align:center;margin-top:16px;font-size:13px;color:var(--muted);cursor:pointer;transition:color .13s;}
+.forgot-link:hover{color:var(--teal);}
+/* Forgot password panel */
+.forgot-panel{display:none;margin-top:20px;padding-top:20px;border-top:1px solid var(--border);}
+.forgot-panel.show{display:block;}
+.forgot-title{font-family:var(--display);font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px;}
+.forgot-sub{font-size:12.5px;color:var(--muted);margin-bottom:14px;line-height:1.5;}
+.forgot-success{display:none;padding:10px 13px;background:var(--okL);border:1px solid rgba(31,132,90,.2);border-radius:var(--r);font-size:13px;color:var(--ok);}
+
+/* APP */
+.app{display:flex;flex-direction:column;height:100vh;overflow:hidden;position:relative;}
+.board-bg{position:fixed;inset:0;background:#f1f2f4;z-index:-1;}
+
+/* HEADER */
+.app-header{height:48px;background:var(--teal);display:flex;align-items:center;padding:0 14px;gap:6px;flex-shrink:0;z-index:20;box-shadow:0 2px 8px rgba(54,176,182,.2);}
+.hbtn{height:32px;padding:0 10px;border-radius:var(--r);border:none;background:rgba(255,255,255,.2);color:#fff;cursor:pointer;font-family:var(--font);font-size:13px;font-weight:500;display:flex;align-items:center;gap:5px;transition:background .13s;white-space:nowrap;}
+.hbtn:hover{background:rgba(255,255,255,.3);}
+.hbtn.active{background:rgba(255,255,255,.35);font-weight:700;}
+.h-logo{font-family:var(--display);font-size:15px;font-weight:700;color:#fff;padding:0 6px;cursor:pointer;display:flex;align-items:center;gap:8px;}
+.h-sep{width:1px;height:20px;background:rgba(255,255,255,.3);margin:0 2px;}
+.h-right{margin-left:auto;display:flex;align-items:center;gap:6px;}
+.h-avatar{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;cursor:pointer;font-family:var(--display);border:2px solid rgba(255,255,255,.4);}
+.h-badge{font-size:10.5px;background:rgba(255,255,255,.2);color:#fff;padding:2px 9px;border-radius:20px;font-weight:600;}
+.h-alert-pill{background:var(--fire);color:#fff;font-size:10px;padding:1px 6px;border-radius:10px;margin-left:2px;font-weight:700;}
+
+/* BOARD SUBHEADER */
+.board-subheader{height:46px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 16px;gap:10px;flex-shrink:0;}
+.board-title{font-family:var(--display);font-size:16px;font-weight:700;color:var(--text);}
+.bh-btn{height:30px;padding:0 12px;border-radius:var(--r);border:1px solid var(--border2);background:#fff;color:var(--muted);cursor:pointer;font-size:12.5px;font-weight:500;display:flex;align-items:center;gap:5px;transition:all .13s;}
+.bh-btn:hover{background:var(--tealL);border-color:var(--tealM);color:var(--teal3);}
+.bh-right{margin-left:auto;display:flex;align-items:center;gap:8px;}
+
+/* BOARD CANVAS */
+.board-canvas{flex:1;overflow-x:auto;overflow-y:hidden;padding:16px 16px 0;display:flex;align-items:flex-start;gap:12px;min-height:0;background:#f1f2f4;}
+.board-canvas::-webkit-scrollbar{height:7px;}
+.board-canvas::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px;}
+
+/* KANBAN COLUMN */
+.k-col{width:272px;min-width:272px;background:var(--bg2);border-radius:12px;display:flex;flex-direction:column;max-height:calc(100vh - 106px);flex-shrink:0;}
+.k-col.col-drag-over{background:rgba(54,176,182,.15);outline:2px dashed var(--teal);outline-offset:-2px;}
+.k-col-header{padding:10px 12px 6px;display:flex;align-items:center;gap:8px;}
+.k-col-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.k-col-title{font-size:14px;font-weight:700;color:var(--text);flex:1;}
+.k-col-count{font-size:12px;font-weight:600;color:var(--muted);background:var(--bg3);border-radius:20px;padding:2px 8px;font-family:var(--mono);}
+.k-col-menu{width:28px;height:28px;border-radius:var(--r);border:none;background:transparent;cursor:pointer;color:var(--muted);font-size:18px;display:flex;align-items:center;justify-content:center;transition:background .13s;}
+.k-col-menu:hover{background:var(--bg3);}
+.k-cards{flex:1;overflow-y:auto;padding:0 8px 4px;}
+.k-cards::-webkit-scrollbar{width:4px;}
+.k-cards::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
+
+/* TRELLO CARD */
+.k-card{background:#fff;border-radius:var(--r);margin-bottom:8px;cursor:pointer;box-shadow:0 1px 3px rgba(9,30,66,.1);transition:box-shadow .13s,transform .1s;border:none;border-left:4px solid var(--border2);position:relative;overflow:hidden;}
+.k-card:hover{box-shadow:0 3px 10px rgba(9,30,66,.15);transform:translateY(-1px);}
+.k-card.dragging{opacity:.45;transform:rotate(2deg);}
+.k-card.status-launch{border-left-color:var(--teal);}
+.k-card.status-in-progress{border-left-color:#b87400;}
+.k-card.status-recette{border-left-color:#5b4cc0;}
+.k-card.status-deployed{border-left-color:var(--ok);}
+.k-card.status-paused{border-left-color:var(--muted2);}
+.k-card.has-retard{border-left-color:var(--fire);}
+.k-card.has-warning{border-left-color:var(--warn);}
+.k-card-cover{display:none;}
+.k-card-body{padding:10px 12px 10px;}
+.k-labels{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px;}
+.k-lbl{height:8px;min-width:40px;border-radius:4px;cursor:pointer;transition:height .1s,padding .1s;}
+.k-lbl:hover{height:auto;padding:2px 6px;}
+.k-lbl-text{font-size:10.5px;font-weight:700;color:#fff;display:none;}
+.k-lbl:hover .k-lbl-text{display:block;}
+.k-card-title{font-size:14px;font-weight:500;color:var(--text);line-height:1.4;margin-bottom:8px;}
+.k-card-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.k-chip{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;padding:2px 7px;border-radius:4px;font-family:var(--mono);}
+.k-chip.def{background:var(--bg2);color:var(--muted);}
+.k-chip.red{background:var(--dangerL);color:var(--danger);font-weight:700;}
+.k-chip.amber{background:var(--warnL);color:var(--warn);}
+.k-chip.green{background:var(--okL);color:var(--ok);}
+.k-chip.teal{background:var(--tealL);color:var(--teal3);}
+.k-card-footer{display:flex;align-items:center;justify-content:space-between;margin-top:6px;}
+.k-members{display:flex;}
+.k-member{width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #fff;margin-left:-5px;font-family:var(--display);}
+.k-member:first-child{margin-left:0;}
+.k-progress{height:4px;background:var(--bg3);border-radius:2px;margin-top:5px;}
+.k-progress-fill{height:100%;border-radius:2px;transition:width .3s;}
+.k-add-card{width:100%;padding:7px 10px 8px;background:transparent;border:none;border-radius:var(--r);text-align:left;cursor:pointer;color:var(--muted);font-size:13px;font-family:var(--font);transition:background .13s;display:flex;align-items:center;gap:6px;margin:2px 0 6px;}
+.k-add-card:hover{background:var(--bg3);color:var(--text);}
+.k-add-list{width:272px;min-width:272px;height:44px;background:rgba(0,0,0,.06);border:none;border-radius:12px;cursor:pointer;color:var(--muted);font-size:14px;font-family:var(--font);font-weight:500;display:flex;align-items:center;gap:8px;padding:0 14px;transition:background .13s;flex-shrink:0;align-self:flex-start;}
+.k-add-list:hover{background:rgba(0,0,0,.1);color:var(--text);}
+/* Add list form (inline) */
+.k-add-list-form{width:272px;min-width:272px;background:var(--bg2);border-radius:12px;padding:10px;flex-shrink:0;align-self:flex-start;display:none;}
+.k-add-list-form.open{display:block;}
+.k-add-list-input{width:100%;padding:10px 12px;border:2px solid var(--teal);border-radius:var(--r);font-family:var(--font);font-size:14px;font-weight:600;color:var(--text);outline:none;background:#fff;margin-bottom:8px;}
+.k-add-list-input::placeholder{font-weight:400;color:var(--muted2);}
+.k-add-list-actions{display:flex;align-items:center;gap:8px;}
+.k-add-list-submit{padding:7px 14px;background:var(--teal);color:#fff;border:none;border-radius:var(--r);font-family:var(--display);font-size:13px;font-weight:700;cursor:pointer;transition:background .13s;}
+.k-add-list-submit:hover{background:var(--teal2);}
+.k-add-list-cancel{width:30px;height:30px;background:none;border:none;cursor:pointer;font-size:20px;color:var(--muted);display:flex;align-items:center;justify-content:center;border-radius:var(--r);transition:background .13s;}
+.k-add-list-cancel:hover{background:var(--bg3);}
+/* Column menu dropdown */
+.col-menu-wrap{position:relative;}
+.col-dropdown{position:absolute;top:100%;right:0;background:#fff;border:1px solid var(--border);border-radius:var(--r);box-shadow:0 4px 16px rgba(9,30,66,.15);padding:4px;z-index:30;min-width:180px;display:none;}
+.col-dropdown.open{display:block;}
+.col-dropdown-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:6px;cursor:pointer;font-size:13px;color:var(--text);transition:background .1s;border:none;background:none;width:100%;text-align:left;font-family:var(--font);}
+.col-dropdown-item:hover{background:var(--tealL);color:var(--teal3);}
+.col-dropdown-item.del:hover{background:var(--dangerL);color:var(--danger);}
+.col-dropdown-sep{height:1px;background:var(--border);margin:3px 0;}
+/* Rename input in header */
+.k-col-title-input{border:none;background:transparent;font-family:var(--font);font-size:14px;font-weight:700;color:var(--text);outline:none;width:100%;cursor:default;}
+.k-col-title-input:focus{background:#fff;border-radius:4px;padding:2px 4px;cursor:text;}
+
+/* CONTENT VIEWS */
+.view-content{flex:1;overflow-y:auto;padding:24px;background:var(--bg2);}
+.view-inner{max-width:900px;margin:0 auto;}
+.view-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+.view-title{font-family:var(--display);font-size:20px;font-weight:700;}
+
+/* STATS */
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px;}
+.stat-card{background:#fff;border:1px solid var(--border);border-radius:var(--rl);padding:16px 18px;}
+.stat-card.ta{border-top:3px solid var(--teal);}
+.stat-card.fa{border-top:3px solid var(--fire);}
+.stat-label{font-size:10.5px;color:var(--muted);margin-bottom:7px;text-transform:uppercase;letter-spacing:.8px;font-family:var(--display);font-weight:700;}
+.stat-val{font-family:var(--display);font-size:26px;font-weight:700;letter-spacing:-1px;}
+.stat-sub{font-size:11.5px;color:var(--muted);margin-top:4px;}
+.c-teal{color:var(--teal);}.c-ok{color:var(--ok);}.c-warn{color:var(--warn);}.c-fire{color:var(--fire);}
+
+/* PANEL BOX */
+.pbox{background:#fff;border:1px solid var(--border);border-radius:var(--rl);padding:18px;margin-bottom:16px;}
+
+/* ALERTS */
+.alert-row{display:flex;align-items:flex-start;gap:10px;padding:11px 13px;border-radius:var(--r);border:1.5px solid transparent;font-size:13px;margin-bottom:8px;}
+.alert-row.crit{background:var(--fireL);border-color:rgba(251,78,20,.25);}
+.alert-row.warn{background:var(--warnL);border-color:rgba(165,72,0,.2);}
+.alert-row.info{background:var(--tealL);border-color:var(--tealM);}
+.alert-row.ok{background:var(--okL);border-color:rgba(31,132,90,.2);}
+.al-icon{font-size:15px;flex-shrink:0;margin-top:1px;}
+.al-body{flex:1;}
+.al-title{font-weight:600;color:var(--text);}
+.al-sub{font-size:11.5px;color:var(--muted);margin-top:2px;}
+
+/* COSTS TABLE */
+.c-table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--rl);overflow:hidden;border:1px solid var(--border);}
+.c-table th{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);padding:10px 13px;border-bottom:1px solid var(--border);text-align:left;background:var(--bg2);}
+.c-table td{padding:11px 13px;border-bottom:1px solid var(--border);font-size:13px;}
+.c-table tr:last-child td{border-bottom:none;}
+.c-table tr:hover td{background:var(--tealL);cursor:pointer;}
+
+/* DOCS */
+.docs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.doc-card{background:#fff;border:1px solid var(--border);border-radius:var(--rl);overflow:hidden;transition:all .13s;position:relative;}
+.doc-card:hover{border-color:var(--tealM);box-shadow:0 3px 12px rgba(54,176,182,.12);transform:translateY(-1px);}
+.doc-card-top{height:5px;background:var(--teal);}
+.doc-card-body{padding:14px;}
+.doc-icon-wrap{width:34px;height:34px;background:var(--tealL);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:10px;}
+.doc-name{font-family:var(--display);font-size:13px;font-weight:700;margin-bottom:3px;cursor:pointer;color:var(--text);}
+.doc-name:hover{color:var(--teal3);}
+.doc-meta{font-size:11.5px;color:var(--muted);margin-bottom:8px;}
+.doc-cat{display:inline-block;font-size:10.5px;padding:2px 8px;border-radius:20px;background:var(--tealL);color:var(--teal3);font-weight:600;}
+.doc-card-actions{display:flex;gap:6px;margin-top:10px;padding-top:9px;border-top:1px solid var(--border);}
+.doc-action-btn{flex:1;padding:5px 8px;border-radius:var(--r);border:1px solid var(--border);background:#fff;font-size:11.5px;cursor:pointer;font-family:var(--font);color:var(--muted);transition:all .13s;text-align:center;}
+.doc-action-btn:hover{background:var(--tealL);border-color:var(--tealM);color:var(--teal3);}
+.doc-action-btn.del:hover{background:var(--dangerL);border-color:rgba(201,55,44,.2);color:var(--danger);}
+.doc-upload-zone{border:2px dashed var(--border2);border-radius:var(--r);padding:18px;text-align:center;cursor:pointer;transition:all .15s;background:#fafbfc;}
+.doc-upload-zone:hover,.doc-upload-zone.drag-over{border-color:var(--teal);background:var(--tealL);}
+.doc-upload-zone input[type=file]{display:none;}
+.doc-upload-icon{font-size:28px;margin-bottom:6px;}
+.doc-upload-label{font-size:13px;font-weight:600;color:var(--muted);font-family:var(--display);}
+.doc-upload-sub{font-size:11.5px;color:var(--muted2);margin-top:3px;}
+.doc-file-preview{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--tealL);border:1px solid var(--tealM);border-radius:var(--r);margin-top:10px;}
+.doc-file-preview .fp-icon{font-size:22px;flex-shrink:0;}
+.doc-file-preview .fp-name{font-size:12.5px;font-weight:600;color:var(--teal3);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.doc-file-preview .fp-size{font-size:11px;color:var(--muted2);}
+.doc-file-preview .fp-clear{background:none;border:none;cursor:pointer;color:var(--muted);font-size:16px;padding:0 2px;}
+
+/* ══ CARD DETAIL MODAL (center popup) ══ */
+.card-modal-overlay{position:fixed;inset:0;background:rgba(9,30,66,.5);z-index:50;display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow-y:auto;}
+.card-modal-overlay.open{display:flex;}
+.card-modal{background:#fff;border-radius:16px;width:100%;max-width:780px;box-shadow:0 20px 80px rgba(9,30,66,.25);display:flex;flex-direction:column;position:relative;margin:auto;}
+.card-modal-top{height:100px;border-radius:16px 16px 0 0;background:linear-gradient(135deg,var(--teal),var(--teal3));position:relative;flex-shrink:0;}
+.card-modal-top-title{position:absolute;bottom:14px;left:22px;right:22px;font-family:var(--display);font-size:20px;font-weight:700;color:#fff;line-height:1.3;}
+.card-modal-actions{position:absolute;top:12px;right:12px;display:flex;gap:6px;}
+.card-modal-close{width:32px;height:32px;border-radius:8px;border:none;background:rgba(255,255,255,.25);color:#fff;cursor:pointer;font-size:17px;display:flex;align-items:center;justify-content:center;transition:background .13s;}
+.card-modal-close:hover{background:rgba(255,255,255,.4);}
+.card-modal-action-btn{height:32px;padding:0 12px;border-radius:8px;border:none;background:rgba(255,255,255,.2);color:#fff;cursor:pointer;font-size:12px;font-weight:600;font-family:var(--font);transition:background .13s;display:flex;align-items:center;gap:5px;}
+.card-modal-action-btn:hover{background:rgba(255,255,255,.35);}
+.card-modal-action-btn.del{background:rgba(251,78,20,.3);}
+.card-modal-action-btn.del:hover{background:rgba(251,78,20,.5);}
+.card-modal-body{display:flex;gap:0;}
+.card-modal-main{flex:1;padding:20px 24px;overflow-y:auto;max-height:calc(100vh - 200px);}
+.card-modal-main::-webkit-scrollbar{width:4px;}
+.card-modal-main::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
+.card-modal-sidebar{width:240px;min-width:240px;border-left:1px solid var(--border);padding:18px 16px;background:var(--bg2);}
+
+/* Section titles in modal */
+.cm-section{margin-bottom:18px;}
+.cm-section-title{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.cm-section-title::after{content:'';flex:1;height:1px;background:var(--border);}
+.cm-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.cm-item{background:var(--bg2);border-radius:var(--r);padding:9px 11px;border:1px solid var(--border);}
+.cm-item.hl{background:var(--tealL);border-color:var(--tealM);}
+.cm-item.fi{background:var(--fireL);border-color:rgba(251,78,20,.2);}
+.cm-item-label{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:3px;}
+.cm-item-val{font-size:13.5px;font-weight:500;color:var(--text);}
+.cm-item-val.big{font-family:var(--display);font-size:19px;font-weight:700;}
+
+/* Timeline in modal */
+/* Timeline in card modal — 3 étapes, agrandie */
+.cm-timeline{display:flex;position:relative;margin:8px 0 16px;padding:0 8px;}
+.cm-timeline::before{content:'';position:absolute;top:24px;left:calc(8% + 24px);right:calc(8% + 24px);height:3px;background:var(--border);z-index:0;}
+.cm-timeline-prog{position:absolute;top:24px;left:calc(8% + 24px);height:3px;background:var(--teal);z-index:1;transition:width .5s ease;border-radius:2px;}
+.cmt-step{flex:1;text-align:center;position:relative;z-index:2;}
+.cmt-dot{width:48px;height:48px;border-radius:50%;border:2.5px solid var(--border);background:#fff;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;transition:all .25s;box-shadow:0 2px 8px rgba(9,30,66,.08);}
+.cmt-dot.done{background:var(--teal);border-color:var(--teal);box-shadow:0 0 0 5px var(--tealL);}
+.cmt-dot.active{background:var(--tealL);border-color:var(--teal);box-shadow:0 0 0 5px rgba(54,176,182,.15);}
+.cmt-dot.late{background:var(--fireL);border-color:var(--fire);box-shadow:0 0 0 5px rgba(251,78,20,.1);}
+.cmt-dot svg{width:20px;height:20px;}
+.cmt-dot.done svg{stroke:#fff;}
+.cmt-dot.active svg{stroke:var(--teal3);}
+.cmt-dot.late svg{stroke:var(--fire);}
+.cmt-dot svg{stroke:var(--muted2);}
+.cmt-label{font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--muted);letter-spacing:.4px;font-family:var(--display);}
+.cmt-date{font-family:var(--mono);font-size:12px;color:var(--text);margin-top:3px;font-weight:500;}
+.cmt-date.empty{color:var(--muted2);font-style:italic;}
+.cmt-delta{font-size:10.5px;font-weight:600;margin-top:3px;color:var(--muted);}
+.cmt-delta.late{color:var(--fire);}
+.cmt-delta.ok{color:var(--ok);}
+
+/* Task list in modal */
+.cm-task-progress{display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--bg2);border-radius:var(--r);border:1px solid var(--border);margin-bottom:10px;}
+.cm-tpr-val{font-family:var(--display);font-size:17px;font-weight:700;color:var(--teal);flex-shrink:0;}
+.cm-tpr-track{flex:1;height:5px;background:var(--bg3);border-radius:3px;overflow:hidden;}
+.cm-tpr-fill{height:100%;border-radius:3px;background:var(--teal);}
+.cm-task-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:var(--r);border:1.5px solid var(--border);background:#fff;cursor:pointer;transition:all .13s;margin-bottom:4px;}
+.cm-task-item:hover{border-color:var(--tealM);background:var(--tealL);}
+.cm-task-item.done{background:var(--okL);border-color:rgba(31,132,90,.2);}
+.cm-task-item.done:hover{background:#d0f5e5;}
+.cm-task-item.cur{border-color:var(--teal);background:var(--tealL);box-shadow:0 0 0 2px rgba(54,176,182,.12);}
+.cm-task-check{width:20px;height:20px;border-radius:50%;border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:11px;transition:all .13s;}
+.cm-task-item.done .cm-task-check{background:var(--ok);border-color:var(--ok);color:#fff;}
+.cm-task-item.cur .cm-task-check{border-color:var(--teal);}
+.cm-task-name{font-size:12.5px;color:var(--text);flex:1;line-height:1.3;}
+.cm-task-item.done .cm-task-name{text-decoration:line-through;color:var(--muted);}
+.cm-phase-hdr{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--muted2);padding:8px 0 3px;font-family:var(--display);}
+.cm-cur-badge{font-size:9.5px;font-weight:700;background:var(--teal);color:#fff;padding:2px 7px;border-radius:20px;flex-shrink:0;}
+
+/* ══ RIGHT TEMPLATE PANEL ══ */
+.tpl-panel{width:240px;min-width:240px;background:#fff;border-right:1px solid var(--border);display:flex;flex-direction:column;overflow-y:auto;}
+.tpl-panel::-webkit-scrollbar{width:4px;}
+.tpl-panel::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
+.tpl-header{padding:14px 14px 10px;border-bottom:1px solid var(--border);flex-shrink:0;}
+.tpl-title{font-family:var(--display);font-size:13px;font-weight:700;color:var(--text);}
+.tpl-sub{font-size:11.5px;color:var(--muted);margin-top:2px;}
+.tpl-card{margin:10px 10px 0;border-radius:var(--rl);border:2px solid var(--border);background:#fff;cursor:pointer;transition:all .15s;overflow:hidden;}
+.tpl-card:hover{border-color:var(--teal);box-shadow:0 3px 12px rgba(54,176,182,.15);transform:translateY(-1px);}
+.tpl-card.sel{border-color:var(--teal);box-shadow:0 0 0 3px rgba(54,176,182,.15);}
+.tpl-card-top{height:6px;}
+.tpl-card-body{padding:12px 13px;}
+.tpl-card-icon{font-size:22px;margin-bottom:6px;}
+.tpl-card-title{font-family:var(--display);font-size:13px;font-weight:700;color:var(--text);margin-bottom:3px;}
+.tpl-card-desc{font-size:11.5px;color:var(--muted);margin-bottom:8px;line-height:1.4;}
+.tpl-task-preview{display:flex;flex-direction:column;gap:3px;}
+.tpl-task-row{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);padding:2px 0;}
+.tpl-task-row .tpl-dot{width:5px;height:5px;border-radius:50%;background:var(--border2);flex-shrink:0;}
+.tpl-use-btn{width:calc(100% - 20px);margin:8px 10px 10px;padding:9px;background:var(--tealL);border:1px solid var(--tealM);border-radius:var(--r);color:var(--teal3);font-family:var(--display);font-size:12.5px;font-weight:700;cursor:pointer;transition:all .13s;text-align:center;}
+.tpl-use-btn:hover{background:var(--teal);color:#fff;}
+
+/* FULLSCREEN FORM */
+.ff-overlay{position:fixed;inset:0;background:var(--bg2);z-index:60;display:none;flex-direction:column;}
+.ff-overlay.open{display:flex;}
+.ff-header{padding:13px 22px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;flex-shrink:0;}
+.ff-title{font-family:var(--display);font-size:18px;font-weight:700;flex:1;}
+.ff-body{flex:1;overflow-y:auto;padding:22px;max-width:820px;width:100%;margin:0 auto;}
+.ff-body::-webkit-scrollbar{width:4px;}
+.ff-body::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
+.fsep{font-family:var(--display);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--teal3);display:flex;align-items:center;gap:8px;margin:16px 0 12px;}
+.fsep::after{content:'';flex:1;height:1px;background:var(--tealM);}
+.tl-prev{display:flex;position:relative;margin:6px 0 14px;}
+.tl-prev::before{content:'';position:absolute;top:16px;left:16px;right:16px;height:2px;background:var(--border);}
+.tlp-step{flex:1;text-align:center;position:relative;z-index:1;}
+.tlp-dot{width:32px;height:32px;border-radius:50%;border:2px solid var(--border);background:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 4px;font-size:12px;transition:all .2s;}
+.tlp-dot.on{background:var(--tealL);border-color:var(--teal);}
+.tlp-lbl{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;color:var(--muted);}
+.tlp-dt{font-family:var(--mono);font-size:9.5px;color:var(--muted2);margin-top:2px;}
+.interop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;}
+.ib{border:2px solid var(--border);border-radius:var(--r);padding:10px 6px;cursor:pointer;text-align:center;transition:all .13s;background:#fff;}
+.ib:hover,.ib.sel{border-color:var(--teal);background:var(--tealL);}
+.ib-icon{font-size:20px;margin-bottom:4px;}
+.ib-label{font-size:12px;font-weight:700;color:var(--text);font-family:var(--display);}
+.ib.sel .ib-label{color:var(--teal3);}
+.taux-box{background:var(--tealL);border:1px solid var(--tealM);border-radius:var(--r);padding:10px 13px;margin-bottom:12px;}
+.tb-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:3px;}
+.tb-val{font-family:var(--mono);font-size:16px;font-weight:700;color:var(--teal3);}
+.tb-formula{font-size:11px;color:var(--muted);margin-top:2px;}
+
+/* ADMIN MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(9,30,66,.5);z-index:70;display:none;align-items:flex-start;justify-content:center;padding-top:56px;}
+.modal-overlay.open{display:flex;}
+.modal-box{background:#fff;border-radius:16px;width:660px;max-height:82vh;overflow-y:auto;box-shadow:0 20px 80px rgba(9,30,66,.35);}
+.modal-box::-webkit-scrollbar{width:4px;}
+.modal-box::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
+.mh{padding:18px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:2;}
+.mh-title{font-family:var(--display);font-size:17px;font-weight:700;}
+.mb{padding:18px 22px 24px;}
+.m-tabs{display:flex;gap:3px;background:var(--bg2);border-radius:var(--r);padding:3px;width:fit-content;border:1px solid var(--border);margin-bottom:18px;}
+.m-tab{padding:6px 14px;border-radius:6px;font-size:13px;cursor:pointer;color:var(--muted);border:none;background:none;font-family:var(--font);transition:all .13s;}
+.m-tab.active{background:#fff;color:var(--teal3);font-weight:600;border:1px solid var(--border);}
+.formula-box{background:var(--tealL);border:1px solid var(--tealM);border-radius:var(--r);padding:11px 13px;font-family:var(--mono);font-size:12px;color:var(--teal3);margin-bottom:13px;line-height:1.7;}
+.user-tbl{width:100%;border-collapse:collapse;}
+.user-tbl th{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);padding:8px 11px;border-bottom:1px solid var(--border);text-align:left;background:var(--bg2);}
+.user-tbl td{padding:10px 11px;border-bottom:1px solid var(--border);font-size:13px;}
+.user-tbl tr:last-child td{border-bottom:none;}
+.user-tbl tr:hover td{background:var(--tealL);}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:var(--r);font-size:13px;font-weight:500;cursor:pointer;border:none;transition:all .13s;font-family:var(--font);}
+.btn-p{background:var(--teal);color:#fff;}
+.btn-p:hover{background:var(--teal2);}
+.btn-g{background:var(--bg2);color:var(--text);border:1.5px solid var(--border2);}
+.btn-g:hover{background:var(--bg3);}
+.btn-d{background:var(--dangerL);color:var(--danger);border:1px solid rgba(201,55,44,.2);}
+.btn-d:hover{background:#fdd7d5;}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:600;}
+.b-teal{background:var(--tealL);color:var(--teal3);}
+.b-ok{background:var(--okL);color:var(--ok);}
+.b-warn{background:var(--warnL);color:var(--warn);}
+.b-fire{background:var(--fireL);color:var(--fire);}
+.b-hl7{background:#ede9fe;color:#5b21b6;}
+.b-csv{background:#ecfdf5;color:#065f46;}
+.b-api{background:#eff6ff;color:#1d4ed8;}
+.b-gray{background:var(--bg3);color:var(--muted);}
+.b-purple{background:#f0edff;color:#5b4cc0;}
+
+/* FORMS */
+.field{margin-bottom:13px;}
+.field label{display:block;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:5px;}
+.field input,.field select,.field textarea{width:100%;padding:9px 11px;border:2px solid var(--border);border-radius:var(--r);font-family:var(--font);font-size:13.5px;color:var(--text);outline:none;transition:border-color .13s;background:#fff;}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal);}
+.field textarea{resize:vertical;min-height:66px;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.frow3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+.form-actions{display:flex;gap:8px;justify-content:flex-end;padding-top:14px;border-top:1px solid var(--border);margin-top:14px;}
+
+/* TOAST */
+/* ══ DOC VIEWER MODAL ══ */
+.doc-viewer-overlay{position:fixed;inset:0;background:rgba(9,30,66,.7);z-index:90;display:none;flex-direction:column;}
+.doc-viewer-overlay.open{display:flex;}
+.doc-viewer-bar{height:52px;background:#1e2535;display:flex;align-items:center;padding:0 18px;gap:12px;flex-shrink:0;}
+.doc-viewer-name{font-family:var(--display);font-size:14px;font-weight:700;color:#fff;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.doc-viewer-type{font-size:11px;padding:2px 9px;border-radius:20px;background:rgba(255,255,255,.15);color:rgba(255,255,255,.8);font-weight:600;}
+.doc-viewer-btn{height:32px;padding:0 13px;border-radius:var(--r);border:none;background:rgba(255,255,255,.15);color:#fff;cursor:pointer;font-size:12.5px;font-family:var(--font);font-weight:500;display:flex;align-items:center;gap:5px;transition:background .13s;}
+.doc-viewer-btn:hover{background:rgba(255,255,255,.28);}
+.doc-viewer-btn.dv-close{background:rgba(201,55,44,.3);}
+.doc-viewer-btn.dv-close:hover{background:rgba(201,55,44,.6);}
+.doc-viewer-body{flex:1;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#2a3142;}
+.doc-viewer-body iframe{width:100%;height:100%;border:none;}
+.doc-viewer-body img{max-width:100%;max-height:100%;object-fit:contain;border-radius:4px;box-shadow:0 8px 40px rgba(0,0,0,.5);}
+.dv-no-preview{text-align:center;color:rgba(255,255,255,.6);padding:40px;}
+.dv-no-preview .dv-icon{font-size:60px;margin-bottom:16px;}
+.dv-no-preview .dv-msg{font-size:16px;font-family:var(--display);font-weight:700;color:#fff;margin-bottom:8px;}
+.dv-no-preview .dv-sub{font-size:13px;margin-bottom:20px;}
+
+.toast{position:fixed;bottom:22px;right:22px;background:var(--text);border-radius:10px;padding:11px 16px;font-size:13px;z-index:200;transform:translateY(80px);opacity:0;transition:all .3s cubic-bezier(.34,1.56,.64,1);max-width:300px;color:#fff;}
+.toast.show{transform:translateY(0);opacity:1;}
+.t-title{font-family:var(--display);font-weight:700;font-size:13.5px;margin-bottom:1px;}
+.t-sub{color:rgba(255,255,255,.6);font-size:12px;}
+
+/* Produits chips */
+.produit-chip{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:20px;letter-spacing:.2px;}
+.p-memoquest{background:#ede9fe;color:#5b21b6;}
+.p-memoswap{background:#dbeafe;color:#1d4ed8;}
+.p-qualiquest{background:#d1fae5;color:#065f46;}
+.p-memomatrix{background:#fef3c7;color:#92400e;}
+/* Produits selector */
+.produit-toggle{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:20px;border:2px solid var(--border);background:#fff;cursor:pointer;font-size:12.5px;font-weight:600;transition:all .15s;font-family:var(--font);}
+.produit-toggle:hover{border-color:var(--tealM);}
+.produit-toggle.sel-mq{border-color:#7c3aed;background:#ede9fe;color:#5b21b6;}
+.produit-toggle.sel-ms{border-color:#2563eb;background:#dbeafe;color:#1d4ed8;}
+.produit-toggle.sel-qq{border-color:#059669;background:#d1fae5;color:#065f46;}
+.produit-toggle.sel-mm{border-color:#d97706;background:#fef3c7;color:#92400e;}
+/* Chef avatar */
+.chef-avatar{width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:var(--display);flex-shrink:0;border:2px solid #fff;box-shadow:0 1px 4px rgba(9,30,66,.18);}
+/* User avatar preview in form */
+.user-avatar-preview{width:56px;height:56px;border-radius:50%;background:var(--teal);color:#fff;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:var(--display);margin:0 auto 14px;box-shadow:0 3px 10px rgba(54,176,182,.3);transition:background .2s;}
+
+/* Accordion budget section */
+.cm-accordion{border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:18px;}
+.cm-accordion-header{display:flex;align-items:center;gap:10px;padding:11px 14px;cursor:pointer;background:#fff;transition:background .13s;user-select:none;}
+.cm-accordion-header:hover{background:var(--bg2);}
+.cm-accordion-title{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);flex:1;}
+.cm-accordion-badge{font-size:11px;padding:2px 9px;border-radius:20px;background:var(--bg3);color:var(--muted);font-weight:600;}
+.cm-accordion-badge.admin{background:#ede9fe;color:#5b21b6;}
+.cm-accordion-chevron{font-size:12px;color:var(--muted);transition:transform .2s;display:inline-block;}
+.cm-accordion-body{padding:12px 14px;border-top:1px solid var(--border);background:#fafbfc;display:none;}
+.cm-accordion-body.open{display:block;}
+.cm-accordion.open .cm-accordion-chevron{transform:rotate(180deg);}
+
+.view-hidden{display:none!important;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:10px;}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.383.0/umd/lucide.min.js"></script>
+<style>
+/* Lucide icon sizing helpers */
+.ic{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;}
+.ic svg{width:14px;height:14px;stroke-width:1.8;}
+.ic-sm svg{width:12px;height:12px;}
+.ic-md svg{width:16px;height:16px;}
+.ic-lg svg{width:18px;height:18px;}
+.ic-xl svg{width:20px;height:20px;}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-page">
+  <div class="login-page">
+    <div class="login-card">
+      <div class="login-logo">
+        <div class="login-mark"><svg viewBox="0 0 20 20"><path d="M10 1.5L2.5 6.5v7L10 18.5l7.5-5v-7L10 1.5zm0 2.3l5.5 3.7v5.5L10 16.2 4.5 13V7.5L10 3.8z"/></svg></div>
+        <div>
+          <div class="login-brand">Project <span>Tracker</span></div>
+          <div class="login-tagline">Calmedica — Gestion de projets</div>
+        </div>
+      </div>
+      <div class="lf"><label>Email</label><input type="email" id="li-email" placeholder="prenom.nom@calmedica.fr" autocomplete="email"></div>
+      <div class="lf"><label>Mot de passe</label><input type="password" id="li-pwd" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()" autocomplete="current-password"></div>
+      <div class="login-err" id="li-err">Email ou mot de passe incorrect.</div>
+      <button class="btn-login" onclick="doLogin()">Se connecter <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg></button>
+      <span class="forgot-link" onclick="toggleForgot()">Mot de passe oublié ?</span>
+
+      <div class="forgot-panel" id="forgot-panel">
+        <div class="forgot-title">Réinitialiser le mot de passe</div>
+        <div class="forgot-sub">Entrez votre adresse email. Un lien de réinitialisation vous sera envoyé.</div>
+        <div class="lf"><label>Email</label><input type="email" id="forgot-email" placeholder="prenom.nom@calmedica.fr"></div>
+        <button class="btn-login" style="font-size:13px;padding:10px" onclick="sendForgot()">Envoyer le lien <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+        <div class="forgot-success" id="forgot-success">✅ Un email de réinitialisation a été envoyé à <span id="forgot-sent-email"></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" class="view-hidden">
+  <div class="board-bg"></div>
+  <div class="app">
+
+    <!-- TOP HEADER -->
+    <div class="app-header">
+      <div class="h-logo" onclick="showView('board')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg> Project Tracker</div>
+      <div class="h-sep"></div>
+      <button class="hbtn active" id="nav-board" onclick="showView('board')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg> Projets</button>
+      <button class="hbtn" id="nav-costs" onclick="showView('costs')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg> Coûts</button>
+      <button class="hbtn" id="nav-alerts" onclick="showView('alerts')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg> Alertes <span class="h-alert-pill" id="h-alert-count">0</span></button>
+      <button class="hbtn" id="nav-docs" onclick="showView('docs')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg> Docs</button>
+      <div class="h-right">
+        <button class="hbtn" id="btn-new" onclick="openProjectForm(null)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Nouveau projet</button>
+        <button class="hbtn" id="btn-admin" onclick="openAdmin()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Admin</button>
+        <div class="h-sep"></div>
+        <span class="h-badge" id="h-badge">Admin</span>
+        <div class="h-avatar" id="h-avatar" title="Déconnexion" onclick="doLogout()">AC</div>
+      </div>
+    </div>
+
+    <!-- BOARD -->
+    <div id="view-board" style="display:flex;flex-direction:column;flex:1;overflow:hidden;">
+      <div class="board-subheader">
+        <div class="board-title">Projets Calmedica</div>
+        <div class="bh-right">
+          <button class="bh-btn" onclick="showView('costs')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg> Coûts</button>
+          <button class="bh-btn" onclick="openAdmin()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Admin</button>
+        </div>
+      </div>
+      <div style="display:flex;flex:1;overflow:hidden;">
+        <!-- LEFT TEMPLATE PANEL -->
+        <div class="tpl-panel" id="tpl-panel">
+          <div class="tpl-header">
+            <div class="tpl-title"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg> Canevas projet</div>
+            <div class="tpl-sub">Créer depuis un modèle</div>
+          </div>
+          <!-- HL7 Template -->
+          <div class="tpl-card" id="tpl-hl7" onclick="createFromTemplate('HL7')">
+            <div class="tpl-card-top" style="background:#7c3aed"></div>
+            <div class="tpl-card-body">
+              <div class="tpl-card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v4"/><path d="M14 14h-4"/><path d="M14 18h-4"/><path d="M14 8h-4"/><path d="M18 12h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h2"/><path d="M18 22V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v18"/></svg></div>
+              <div class="tpl-card-title">HL7 / FHIR</div>
+              <div class="tpl-card-desc">Messagerie santé standard · 14 tâches</div>
+              <div class="tpl-task-preview">
+                <div class="tpl-task-row"><div class="tpl-dot"></div>Réunion de lancement</div>
+                <div class="tpl-task-row"><div class="tpl-dot"></div>Analyse segments HL7</div>
+                <div class="tpl-task-row"><div class="tpl-dot"></div>Mapping source → cible</div>
+                <div class="tpl-task-row"><div class="tpl-dot" style="background:var(--muted2)"></div><span style="color:var(--muted2)">+11 tâches…</span></div>
+              </div>
+            </div>
+          </div>
+          <button class="tpl-use-btn" onclick="createFromTemplate('HL7')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Créer projet HL7</button>
+
+          <!-- CSV Template -->
+          <div class="tpl-card" id="tpl-csv" onclick="createFromTemplate('CSV')">
+            <div class="tpl-card-top" style="background:#059669"></div>
+            <div class="tpl-card-body">
+              <div class="tpl-card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg></div>
+              <div class="tpl-card-title">CSV / Fichier</div>
+              <div class="tpl-card-desc">Import / export fichiers · 14 tâches</div>
+              <div class="tpl-task-preview">
+                <div class="tpl-task-row"><div class="tpl-dot"></div>Réunion de lancement</div>
+                <div class="tpl-task-row"><div class="tpl-dot"></div>Analyse format CSV</div>
+                <div class="tpl-task-row"><div class="tpl-dot"></div>Mapping des colonnes</div>
+                <div class="tpl-task-row"><div class="tpl-dot" style="background:var(--muted2)"></div><span style="color:var(--muted2)">+11 tâches…</span></div>
+              </div>
+            </div>
+          </div>
+          <button class="tpl-use-btn" onclick="createFromTemplate('CSV')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Créer projet CSV</button>
+
+          <!-- API Template -->
+          <div class="tpl-card" id="tpl-api" onclick="createFromTemplate('API')">
+            <div class="tpl-card-top" style="background:#2563eb"></div>
+            <div class="tpl-card-body">
+              <div class="tpl-card-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+              <div class="tpl-card-title">API REST</div>
+              <div class="tpl-card-desc">Connexion temps réel · 15 tâches</div>
+              <div class="tpl-task-preview">
+                <div class="tpl-task-row"><div class="tpl-dot"></div>Réunion de lancement</div>
+                <div class="tpl-task-row"><div class="tpl-dot"></div>Audit API existante</div>
+                <div class="tpl-task-row"><div class="tpl-dot"></div>Contrats d'API</div>
+                <div class="tpl-task-row"><div class="tpl-dot" style="background:var(--muted2)"></div><span style="color:var(--muted2)">+12 tâches…</span></div>
+              </div>
+            </div>
+          </div>
+          <button class="tpl-use-btn" onclick="createFromTemplate('API')" style="margin-bottom:14px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Créer projet API</button>
+        </div>
+
+        <!-- BOARD CANVAS (right) -->
+        <div class="board-canvas" id="board-canvas">
+          <!-- Formulaire ajout colonne -->
+          <button class="k-add-list" id="btn-add-list" onclick="openAddListForm()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Ajouter une étape</button>
+          <div class="k-add-list-form" id="add-list-form">
+            <input class="k-add-list-input" id="add-list-input" type="text" placeholder="Nom de l'étape..." maxlength="40" onkeydown="addListKeydown(event)">
+            <div style="display:flex;gap:6px;margin-bottom:8px">
+              <label style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);align-self:center">Couleur</label>
+              <div id="add-list-colors" style="display:flex;gap:5px">
+                <div class="col-color-pick sel" data-color="#36b0b6" style="width:22px;height:22px;border-radius:50%;background:#36b0b6;cursor:pointer;border:3px solid transparent" onclick="pickListColor(this)"></div>
+                <div class="col-color-pick" data-color="#b87400" style="width:22px;height:22px;border-radius:50%;background:#b87400;cursor:pointer;border:3px solid transparent" onclick="pickListColor(this)"></div>
+                <div class="col-color-pick" data-color="#5b4cc0" style="width:22px;height:22px;border-radius:50%;background:#5b4cc0;cursor:pointer;border:3px solid transparent" onclick="pickListColor(this)"></div>
+                <div class="col-color-pick" data-color="#1f845a" style="width:22px;height:22px;border-radius:50%;background:#1f845a;cursor:pointer;border:3px solid transparent" onclick="pickListColor(this)"></div>
+                <div class="col-color-pick" data-color="#c9372c" style="width:22px;height:22px;border-radius:50%;background:#c9372c;cursor:pointer;border:3px solid transparent" onclick="pickListColor(this)"></div>
+                <div class="col-color-pick" data-color="#626f86" style="width:22px;height:22px;border-radius:50%;background:#626f86;cursor:pointer;border:3px solid transparent" onclick="pickListColor(this)"></div>
+              </div>
+            </div>
+            <div class="k-add-list-actions">
+              <button class="k-add-list-submit" onclick="submitAddList()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Ajouter l'étape</button>
+              <button class="k-add-list-cancel" onclick="closeAddListForm()" title="Annuler">✕</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COSTS -->
+    <div id="view-costs" class="view-hidden view-content">
+      <div class="view-inner">
+        <div class="view-header">
+          <div class="view-title">Coûts de retard</div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <div id="cost-trigger-info"></div>
+            <button class="btn btn-g" onclick="openAdmin()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Règle facturation</button>
+            <button class="btn btn-g" onclick="exportCosts()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 17 12 21 16 17"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.88 18.09A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg> CSV</button>
+          </div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-card fa"><div class="stat-label">Coût total retards</div><div class="stat-val c-fire" id="sc-total">—</div><div class="stat-sub">trimestre en cours</div></div>
+          <div class="stat-card"><div class="stat-label">Jours perdus</div><div class="stat-val c-warn" id="sc-days">—</div><div class="stat-sub">cumulés</div></div>
+          <div class="stat-card ta"><div class="stat-label">Respect délais</div><div class="stat-val c-teal" id="sc-rate">—</div><div class="stat-sub">dans les temps</div></div>
+        </div>
+        <div class="formula-box" id="cost-formula">Taux = Budget ÷ (PO→Déploiement en jours) · Coût retard = Taux × Jours de retard</div>
+        <table class="c-table">
+          <thead><tr><th>Projet</th><th>Établissement</th><th>Forfait</th><th>Taux / jour</th><th>Retard</th><th>Coût retard</th></tr></thead>
+          <tbody id="costs-tbody"></tbody>
+          <tfoot><tr style="background:var(--fireL)"><td colspan="5" style="padding:11px 13px;font-weight:700;font-family:var(--display)">Total</td><td style="padding:11px 13px;font-weight:700;color:var(--fire);font-family:var(--mono)" id="costs-total">—</td></tr></tfoot>
+        </table>
+        <div style="margin-top:22px">
+          <div style="font-family:var(--display);font-size:15px;font-weight:700;margin-bottom:12px">Simulateur</div>
+          <div class="pbox">
+            <div class="frow">
+              <div class="field"><label>Budget (€)</label><input type="number" id="sim-b" value="120000" oninput="simCost()"></div>
+              <div class="field"><label>Durée prévue (j)</label><input type="number" id="sim-d" value="90" oninput="simCost()"></div>
+              <div class="field"><label>Retard (j)</label><input type="number" id="sim-r" value="10" oninput="simCost()"></div>
+              <div class="field"><label>Coût simulé</label><div style="background:var(--fireL);border:1px solid rgba(251,78,20,.2);border-radius:var(--r);padding:9px 12px;font-family:var(--mono);font-size:17px;font-weight:700;color:var(--fire)" id="sim-res">—</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ALERTS -->
+    <div id="view-alerts" class="view-hidden view-content">
+      <div class="view-inner">
+        <div class="view-header">
+          <div class="view-title">Alertes & Notifications</div>
+          <button class="btn btn-g" onclick="sendSlackAlert('test')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Test Slack</button>
+        </div>
+        <div id="alerts-list"></div>
+
+        <!-- Configuration Slack — visible par tous, modifiable par admin uniquement -->
+        <div style="margin-top:20px">
+          <div style="font-family:var(--display);font-size:15px;font-weight:700;margin-bottom:12px">Configuration Slack</div>
+          <div class="pbox">
+            <!-- Statut connexion -->
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 13px;background:var(--okL);border:1px solid rgba(31,132,90,.2);border-radius:var(--r);margin-bottom:14px">
+              <span style="font-size:18px">✅</span>
+              <div>
+                <div style="font-family:var(--display);font-size:13px;font-weight:700;color:var(--ok)">Slack connecté — Project Traker</div>
+                <div style="font-size:11.5px;color:var(--muted);margin-top:2px">Workspace actif · <span id="slack-channel-display" style="font-family:var(--mono);color:var(--teal3)">#project-tracker</span></div>
+              </div>
+              <button class="btn btn-g" style="margin-left:auto;font-size:12px;padding:5px 12px" onclick="sendSlackAlert('check')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg> Scanner les alertes</button>
+            </div>
+
+            <!-- Champ canal — admin uniquement -->
+            <div id="slack-admin-section" style="display:none">
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:8px;font-family:var(--display)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Configuration (Admin)</div>
+              <div class="frow" style="margin-bottom:12px">
+                <div class="field">
+                  <label>Canal Slack de destination</label>
+                  <div style="display:flex;gap:8px">
+                    <input type="text" id="slack-channel-input" placeholder="#nom-du-canal" style="flex:1;padding:9px 11px;border:2px solid var(--border);border-radius:var(--r);font-family:var(--mono);font-size:13.5px;color:var(--text);outline:none;transition:border-color .13s;background:#fff;" onfocus="this.style.borderColor='var(--teal)'" onblur="this.style.borderColor='var(--border)'">
+                    <button class="btn btn-p" style="flex-shrink:0" onclick="saveSlackChannel()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Enregistrer</button>
+                  </div>
+                  <div style="font-size:11.5px;color:var(--muted);margin-top:5px">Entrez le nom du canal (ex: <span style="font-family:var(--mono)">#alertes-projets</span>) ou l'URL complète du webhook.</div>
+                </div>
+                <div class="field">
+                  <label>Seuil d'alerte anticipée (jours)</label>
+                  <div style="display:flex;gap:8px">
+                    <input type="number" id="slack-threshold-input" value="7" min="1" max="30" style="flex:1;padding:9px 11px;border:2px solid var(--border);border-radius:var(--r);font-size:13.5px;color:var(--text);outline:none;transition:border-color .13s;background:#fff;" onfocus="this.style.borderColor='var(--teal)'" onblur="this.style.borderColor='var(--border)'">
+                    <button class="btn btn-p" style="flex-shrink:0" onclick="saveSlackThreshold()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg></button>
+                  </div>
+                  <div style="font-size:11.5px;color:var(--muted);margin-top:5px">Nombre de jours avant deadline pour déclencher une alerte jaune.</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px">
+                <button class="btn btn-g" style="font-size:12.5px" onclick="sendSlackAlert('test')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M8.5 3v9.5L3 21h18L15.5 12.5V3"/></svg> Tester la connexion</button>
+                <button class="btn btn-g" style="font-size:12.5px" onclick="sendSlackAlert('check')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg> Rapport complet</button>
+              </div>
+            </div>
+
+            <!-- Message non-admin -->
+            <div id="slack-readonly-section">
+              <div style="font-size:13px;color:var(--muted);line-height:1.6">
+                Les notifications sont envoyées automatiquement sur <span id="slack-channel-display2" style="font-family:var(--mono);color:var(--teal3)">#project-tracker</span>.<br>
+                Seul un <strong>administrateur</strong> peut modifier le canal de destination.
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- DOCS -->
+    <div id="view-docs" class="view-hidden view-content">
+      <div class="view-inner">
+        <div class="view-header">
+          <div class="view-title">Base documentaire</div>
+          <button class="btn btn-p" id="btn-add-doc" onclick="openDocModal()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Ajouter</button>
+        </div>
+        <div class="docs-grid" id="docs-grid"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CARD DETAIL MODAL (popup centré) -->
+<div class="card-modal-overlay" id="card-modal-overlay" onclick="closeCardPanelIfBg(event)">
+  <div class="card-modal">
+    <div class="card-modal-top" id="card-modal-top">
+      <div class="card-modal-actions">
+        <button class="card-modal-action-btn" id="cm-edit-btn" onclick="editCurrentProject()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg> Modifier</button>
+        <button class="card-modal-action-btn del" id="cm-del-btn" onclick="deleteCurrentProject()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg> Supprimer</button>
+        <button class="card-modal-close" onclick="closeCardPanel()">✕</button>
+      </div>
+      <div class="card-modal-top-title" id="card-modal-title">—</div>
+    </div>
+    <div class="card-modal-body">
+      <div class="card-modal-main" id="card-modal-main"></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECT FORM (fullscreen) -->
+<div class="ff-overlay" id="ff-overlay">
+  <div class="ff-header">
+    <div class="ff-title" id="ff-title">Nouveau projet</div>
+    <button class="btn btn-g" onclick="closeProjectForm()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> Retour</button>
+    <button class="btn btn-p" onclick="saveProject()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Enregistrer</button>
+  </div>
+  <div class="ff-body">
+    <div class="pbox">
+      <div style="font-family:var(--display);font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px">Cycle de vie</div>
+      <div class="tl-prev">
+        <div class="tlp-step"><div class="tlp-dot" id="tl0">📋</div><div class="tlp-lbl">PO</div><div class="tlp-dt" id="tld0">—</div></div>
+        <div class="tlp-step"><div class="tlp-dot" id="tl1">🚀</div><div class="tlp-lbl">Lancement</div><div class="tlp-dt" id="tld1">—</div></div>
+        <div class="tlp-step"><div class="tlp-dot" id="tl2">⚙️</div><div class="tlp-lbl">Paramétrage</div><div class="tlp-dt" id="tld2">—</div></div>
+        <div class="tlp-step"><div class="tlp-dot" id="tl3">✅</div><div class="tlp-lbl">Recette</div><div class="tlp-dt" id="tld3">—</div></div>
+        <div class="tlp-step"><div class="tlp-dot" id="tl4">🎯</div><div class="tlp-lbl">Déploiement</div><div class="tlp-dt" id="tld4">—</div></div>
+      </div>
+    </div>
+    <div class="pbox">
+      <div class="fsep"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v4"/><path d="M14 14h-4"/><path d="M14 18h-4"/><path d="M14 8h-4"/><path d="M18 12h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h2"/><path d="M18 22V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v18"/></svg> Établissement</div>
+      <div class="frow">
+        <div class="field"><label>Nom *</label><input type="text" id="f-etab" placeholder="CHU de Lille"></div>
+        <div class="field"><label>Type</label><select id="f-etabtype"><option>CHU / CHR</option><option>CH (Centre Hospitalier)</option><option>Clinique privée</option><option>EHPAD</option><option>MSP</option><option>Cabinet médical</option><option>HAD</option><option>Autre</option></select></div>
+        <div class="field"><label>Ville</label><input type="text" id="f-ville" placeholder="Paris"></div>
+        <div class="field"><label>Contact référent</label><input type="text" id="f-contact" placeholder="Dr. Dupont"></div>
+      </div>
+      <div class="fsep"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg> Projet</div>
+      <div class="frow">
+        <div class="field"><label>Nom du projet *</label><input type="text" id="f-nom" placeholder="Déploiement IRIS v3"></div>
+        <div class="field"><label>Chef de projet</label><select id="f-chef" onchange="updateChefPreview()"><option>Sophie Martin</option><option>Julien Royer</option><option>Marie Leblanc</option><option>Thomas Girard</option><option>Camille Petit</option><option>Nicolas Bernard</option></select></div>
+      </div>
+      <!-- Chef preview -->
+      <div style="display:flex;align-items:center;gap:10px;background:var(--bg2);border-radius:var(--r);padding:9px 13px;margin-bottom:13px;border:1px solid var(--border)">
+        <div class="chef-avatar" id="f-chef-avatar" style="width:36px;height:36px;font-size:12px">SM</div>
+        <div><div style="font-size:13px;font-weight:600;color:var(--text)" id="f-chef-name">Sophie Martin</div><div style="font-size:11.5px;color:var(--muted)">Chef de projet assigné</div></div>
+      </div>
+      <div class="fsep"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg> Produits Calmedica</div>
+      <div style="margin-bottom:13px">
+        <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px">Sélectionnez un ou plusieurs produits déployés</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <button type="button" class="produit-toggle" id="pt-memoquest" onclick="toggleProduit('memoquest',this,'sel-mq')">🧠 MemoQuest</button>
+          <button type="button" class="produit-toggle" id="pt-memoswap" onclick="toggleProduit('memoswap',this,'sel-ms')">🔄 MemoSwap</button>
+          <button type="button" class="produit-toggle" id="pt-qualiquest" onclick="toggleProduit('qualiquest',this,'sel-qq')">✅ QualiQuest</button>
+          <button type="button" class="produit-toggle" id="pt-memomatrix" onclick="toggleProduit('memomatrix',this,'sel-mm')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg> MemoMatrix</button>
+        </div>
+        <input type="hidden" id="f-produits" value="">
+      </div>
+      <div class="field"><label>Description</label><textarea id="f-desc" placeholder="Périmètre, objectifs..."></textarea></div>
+      <div class="fsep"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> Interopérabilité</div>
+      <div class="interop-grid">
+        <div class="ib sel" id="ib-hl7" onclick="selInterop('HL7',this)"><div class="ib-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v4"/><path d="M14 14h-4"/><path d="M14 18h-4"/><path d="M14 8h-4"/><path d="M18 12h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h2"/><path d="M18 22V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v18"/></svg></div><div class="ib-label">HL7 / FHIR</div></div>
+        <div class="ib" id="ib-csv" onclick="selInterop('CSV',this)"><div class="ib-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg></div><div class="ib-label">CSV / Fichier</div></div>
+        <div class="ib" id="ib-api" onclick="selInterop('API',this)"><div class="ib-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div class="ib-label">API REST</div></div>
+      </div>
+      <input type="hidden" id="f-interop" value="HL7">
+      <div class="fsep"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg> Forfait & Budget</div>
+      <div class="frow3">
+        <div class="field"><label>Type de forfait</label><select id="f-forfait" onchange="updateTauxPreview()"><option>Licence</option><option>Forfait</option><option>Licence + utilisation</option></select></div>
+        <div class="field"><label>Protocole</label><select id="f-protocole"><option>Standard Calmedica v2</option><option>Protocole Express</option><option>Protocole Étendu</option><option>Protocole Migrations</option><option>Personnalisé</option></select></div>
+        <div class="field"><label>Statut protocole</label><select id="f-protostatus"><option>En cours de définition</option><option>Validé</option><option>Signé</option><option>En attente client</option></select></div>
+      </div>
+      <div class="frow">
+        <div class="field"><label>Budget total (€) *</label><input type="number" id="f-budget" placeholder="120000" oninput="updateTimeline()"></div>
+        <div class="field"><label>Montant annuel (€)</label><input type="number" id="f-annuel" placeholder="24000" oninput="updateTauxPreview()"></div>
+        <div class="field"><label>Licences</label><input type="number" id="f-licences" placeholder="50"></div>
+        <div class="field" id="f-util-wrap" style="display:none"><label>Coût utilisation/j (€)</label><input type="number" id="f-utiljour" value="150" oninput="updateTauxPreview()"></div>
+        <div class="field"><label>Modules</label><input type="text" id="f-modules" placeholder="Téléconsultation, Messagerie..."></div>
+      </div>
+      <div class="taux-box"><div class="tb-label">Taux journalier estimé</div><div class="tb-val" id="tb-val">—</div><div class="tb-formula" id="tb-formula">Renseignez le forfait et les dates</div></div>
+      <div class="fsep"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Dates clés</div>
+      <div class="frow">
+        <div class="field"><label>📋 Réception PO *</label><input type="date" id="f-po" oninput="updateTimeline()"></div>
+        <div class="field"><label>🚀 Lancement *</label><input type="date" id="f-launch" oninput="updateTimeline()"></div>
+        <div class="field"><label>⚙️ Fin paramétrage</label><input type="date" id="f-param" oninput="updateTimeline()"></div>
+        <div class="field"><label>✅ Recette</label><input type="date" id="f-recette" oninput="updateTimeline()"></div>
+        <div class="field"><label>🎯 Déploiement *</label><input type="date" id="f-deploy" oninput="updateTimeline()"></div>
+        <div class="field"><label>📆 Formation</label><input type="date" id="f-formation"></div>
+      </div>
+      <div class="fsep"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg> Avancement</div>
+      <div class="frow3">
+        <div class="field"><label>Statut</label><select id="f-status"><option value="launch">Lancement</option><option value="in-progress">En cours</option><option value="recette">En recette</option><option value="deployed">Déployé</option><option value="paused">En pause</option></select></div>
+        <div class="field"><label>Avancement (%)</label><input type="number" id="f-progress" min="0" max="100" value="0"></div>
+        <div class="field"><label>Retard constaté (j)</label><input type="number" id="f-retard" min="0" value="0"></div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-g" onclick="closeProjectForm()">Annuler</button>
+        <button class="btn btn-p" onclick="saveProject()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Enregistrer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN MODAL -->
+<div class="modal-overlay" id="admin-overlay" onclick="closeAdminIfBg(event)">
+  <div class="modal-box">
+    <div class="mh"><div class="mh-title"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Administration</div><button class="btn btn-g" onclick="closeAdmin()" style="font-size:12px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Fermer</button></div>
+    <div class="mb">
+      <div class="m-tabs">
+        <button class="m-tab active" onclick="showAdminTab('billing',this)">Facturation</button>
+        <button class="m-tab" onclick="showAdminTab('users',this)">Utilisateurs</button>
+        <button class="m-tab" onclick="showAdminTab('params',this)">Paramètres</button>
+      </div>
+      <div id="admin-billing">
+        <div style="font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.6">Étape à partir de laquelle Calmedica commence à encaisser — s'applique à <b>tous les projets</b>.</div>
+        <div class="field"><label>Étape de déclenchement *</label><select id="admin-trigger" onchange="updateBillingExpl()"><option value="po">Signature / Réception du PO</option><option value="launch">Réunion de lancement</option><option value="recette">Validation recette</option><option value="deploy" selected>Déploiement (go-live)</option></select></div>
+        <div class="formula-box" id="billing-expl">Calmedica encaisse à partir du <b>Déploiement</b>. Taux = Budget ÷ (PO→Déploiement). Chaque jour de retard = 1 taux journalier perdu.</div>
+        <div class="frow3">
+          <div class="field"><label>Taux réf. Forfait (€/j)</label><input type="number" id="admin-rate" value="1200"></div>
+          <div class="field"><label>Coût utilisation/j (€)</label><input type="number" id="admin-util" value="150"></div>
+          <div class="field"><label>Seuil alerte (jours)</label><input type="number" id="admin-alert" value="7"></div>
+        </div>
+        <div class="formula-box"><b>Licence</b> : Annuel ÷ 365<br><b>Forfait</b> : Budget ÷ (PO→Déploi en j)<br><b>Licence + utilisation</b> : (Annuel÷365) + coût/j</div>
+        <button class="btn btn-p" onclick="saveBilling()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Appliquer</button>
+      </div>
+      <div id="admin-users" class="view-hidden">
+        <table class="user-tbl"><thead><tr><th>Utilisateur</th><th>Rôle</th><th>Projets</th><th></th></tr></thead><tbody id="admin-utbody"></tbody></table>
+        <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border)">
+          <div style="font-family:var(--display);font-size:13px;font-weight:700;margin-bottom:14px">Ajouter un utilisateur</div>
+          <!-- Avatar preview -->
+          <div style="text-align:center;margin-bottom:14px">
+            <div class="user-avatar-preview" id="nu-avatar-preview">?</div>
+            <div style="font-size:11.5px;color:var(--muted);margin-bottom:8px">Couleur de l'avatar</div>
+            <div style="display:flex;justify-content:center;gap:7px">
+              <div onclick="setAvatarColor('#36b0b6',this)" style="width:22px;height:22px;border-radius:50%;background:#36b0b6;cursor:pointer;border:3px solid var(--text)"></div>
+              <div onclick="setAvatarColor('#7c3aed',this)" style="width:22px;height:22px;border-radius:50%;background:#7c3aed;cursor:pointer;border:3px solid transparent"></div>
+              <div onclick="setAvatarColor('#059669',this)" style="width:22px;height:22px;border-radius:50%;background:#059669;cursor:pointer;border:3px solid transparent"></div>
+              <div onclick="setAvatarColor('#2563eb',this)" style="width:22px;height:22px;border-radius:50%;background:#2563eb;cursor:pointer;border:3px solid transparent"></div>
+              <div onclick="setAvatarColor('#d97706',this)" style="width:22px;height:22px;border-radius:50%;background:#d97706;cursor:pointer;border:3px solid transparent"></div>
+              <div onclick="setAvatarColor('#c9372c',this)" style="width:22px;height:22px;border-radius:50%;background:#c9372c;cursor:pointer;border:3px solid transparent"></div>
+            </div>
+          </div>
+          <div class="frow">
+            <div class="field"><label>Prénom Nom *</label><input type="text" id="nu-name" placeholder="Sophie Martin" oninput="updateAvatarPreview()"></div>
+            <div class="field"><label>Rôle</label><select id="nu-role"><option value="chef">Chef de projet</option><option value="admin">Admin</option><option value="lecteur">Lecteur</option></select></div>
+          </div>
+          <div class="field"><label>Email</label><input type="email" id="nu-email" placeholder="prenom.nom@calmedica.fr"></div>
+          <input type="hidden" id="nu-avatar-color" value="#36b0b6">
+          <button class="btn btn-p" onclick="addUser()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Ajouter l'utilisateur</button>
+        </div>
+      </div>
+      <div id="admin-params" class="view-hidden">
+        <!-- Durées du cycle projet -->
+        <div style="font-family:var(--display);font-size:13px;font-weight:700;margin-bottom:14px">Durées du cycle projet</div>
+        <div style="background:var(--tealL);border:1px solid var(--tealM);border-radius:var(--r);padding:12px 14px;margin-bottom:14px;font-size:12.5px;color:var(--teal3);line-height:1.7">
+          Ces durées définissent les dates <strong>estimées automatiquement</strong> quand elles ne sont pas renseignées dans un projet.<br>
+          Le déploiement estimé = date PO + offset déploiement.
+        </div>
+        <div class="frow3" style="margin-bottom:16px">
+          <div class="field">
+            <label>Offset paramétrage (mois)</label>
+            <input type="number" id="admin-param-offset" min="1" max="24" value="2">
+            <div style="font-size:11px;color:var(--muted);margin-top:4px">PO → Fin paramétrage</div>
+          </div>
+          <div class="field">
+            <label>Offset déploiement (mois)</label>
+            <input type="number" id="admin-deploy-offset" min="1" max="36" value="4">
+            <div style="font-size:11px;color:var(--muted);margin-top:4px">PO → Déploiement go-live</div>
+          </div>
+          <div class="field">
+            <label>Aperçu</label>
+            <div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:9px 12px;font-size:12.5px;color:var(--muted)">
+              PO <span style="color:var(--teal3)">→</span> Param <strong id="admin-param-preview">+2m</strong> <span style="color:var(--teal3)">→</span> Déploi <strong id="admin-deploy-preview">+4m</strong>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-p" onclick="saveTimelineOffsets()" style="margin-bottom:20px">Enregistrer les durées</button>
+
+        <div style="border-top:1px solid var(--border);padding-top:16px;margin-bottom:14px">
+          <div style="font-family:var(--display);font-size:13px;font-weight:700;margin-bottom:14px">Protocole par défaut</div>
+          <div class="field"><select><option>Standard Calmedica v2</option><option>Protocole Express</option><option>Protocole Étendu</option></select></div>
+        </div>
+
+        <div style="background:var(--okL);border:1px solid rgba(31,132,90,.2);border-radius:var(--r);padding:13px 16px;margin-bottom:14px">
+          <div style="font-family:var(--display);font-size:13px;font-weight:700;color:var(--ok);margin-bottom:4px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Slack connecté — Project Traker</div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:10px;font-family:var(--mono)">hooks.slack.com/services/T0AMJ6…</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-p" style="font-size:12px;padding:6px 12px" onclick="sendSlackAlert('test')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M8.5 3v9.5L3 21h18L15.5 12.5V3"/></svg> Envoyer un test</button>
+            <button class="btn btn-g" style="font-size:12px;padding:6px 12px" onclick="sendSlackAlert('check')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg> Scanner les alertes</button>
+          </div>
+        </div>
+        <button class="btn btn-p" onclick="showToast('Paramètres sauvegardés ✓','')">Sauvegarder</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DOC MODAL -->
+<div class="modal-overlay" id="doc-overlay" onclick="closeDocIfBg(event)" style="z-index:80">
+  <div class="modal-box" style="width:500px">
+    <div class="mh">
+      <div class="mh-title" id="doc-modal-title">Ajouter un document</div>
+      <button class="btn btn-g" onclick="closeDocModal()" style="font-size:12px">✕</button>
+    </div>
+    <div class="mb">
+      <!-- Zone d'upload -->
+      <div class="doc-upload-zone" id="doc-upload-zone" onclick="document.getElementById('doc-file-input').click()" ondragover="docDragOver(event)" ondragleave="docDragLeave(event)" ondrop="docDrop(event)">
+        <input type="file" id="doc-file-input" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx" onchange="docFileSelected(event)">
+        <div class="doc-upload-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
+        <div class="doc-upload-label">Cliquez ou glissez un fichier ici</div>
+        <div class="doc-upload-sub">PDF, Word, Image · Max 50 Mo</div>
+      </div>
+      <div id="doc-file-preview" style="display:none" class="doc-file-preview">
+        <span class="fp-icon" id="fp-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span>
+        <span class="fp-name" id="fp-name">—</span>
+        <span class="fp-size" id="fp-size"></span>
+        <button class="fp-clear" onclick="clearDocFile()" title="Retirer">✕</button>
+      </div>
+      <div style="margin-top:14px">
+        <div class="field"><label>Titre *</label><input type="text" id="nd-name" placeholder="Charte projet v2"></div>
+        <div class="frow">
+          <div class="field"><label>Catégorie</label><select id="nd-cat"><option value="process">Process</option><option value="template">Template</option><option value="referentiel">Référentiel</option></select></div>
+          <div class="field"><label>Auteur</label><input type="text" id="nd-author" placeholder="Prénom Nom"></div>
+        </div>
+        <div class="field"><label>Description / Lien externe</label><input type="text" id="nd-link" placeholder="Description ou https://..."></div>
+      </div>
+      <div id="doc-upload-progress" style="display:none;margin-top:10px">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:5px" id="doc-upload-status">Upload en cours...</div>
+        <div style="height:4px;background:var(--bg3);border-radius:2px"><div id="doc-upload-bar" style="height:100%;width:0%;background:var(--teal);border-radius:2px;transition:width .3s"></div></div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-g" onclick="closeDocModal()">Annuler</button>
+        <button class="btn btn-p" onclick="saveDoc()" id="doc-save-btn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Enregistrer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DOC VIEWER -->
+<div class="doc-viewer-overlay" id="doc-viewer-overlay">
+  <div class="doc-viewer-bar">
+    <span id="dv-icon" style="font-size:20px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span>
+    <span class="doc-viewer-name" id="dv-name">Document</span>
+    <span class="doc-viewer-type" id="dv-type">PDF</span>
+    <a id="dv-download" href="#" download style="text-decoration:none">
+      <button class="doc-viewer-btn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 17 12 21 16 17"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.88 18.09A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg> Télécharger</button>
+    </a>
+    <button class="doc-viewer-btn dv-close" onclick="closeDocViewer()"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Fermer</button>
+  </div>
+  <div class="doc-viewer-body" id="dv-body"></div>
+</div>
+
+<div class="toast" id="toast"><div class="t-title" id="t-title"></div><div class="t-sub" id="t-sub"></div></div>
+<script>
+// ══ SUPABASE CONFIG ══
+const SUPA_URL = 'https://bajbmvuilshhzomloxlg.supabase.co';
+const SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJhamJtdnVpbHNoaHpvbWxveGxnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzM5MTIwMjMsImV4cCI6MjA4OTQ4ODAyM30.LHYJ14e1ShWQ0Ar5VG8fQTooCIV6GoXsHrW2od_r6oY';
+
+async function supaFetch(path, options={}) {
+  const res = await fetch(`${SUPA_URL}/rest/v1/${path}`, {
+    headers: {
+      'apikey': SUPA_KEY,
+      'Authorization': `Bearer ${SUPA_KEY}`,
+      'Content-Type': 'application/json',
+      'Prefer': options.prefer || 'return=representation',
+      ...options.headers
+    },
+    ...options
+  });
+  if (!res.ok) { const err = await res.text(); console.error('Supabase error:', err); return null; }
+  if (res.status === 204) return [];
+  return res.json();
+}
+
+// CRUD helpers
+const DB = {
+  async getProjects()    { return await supaFetch('projects?select=*&order=created_at.asc') || []; },
+  async getTasksByProject(pid) { return await supaFetch(`tasks?project_id=eq.${pid}&order=position.asc`) || []; },
+  async getAllTasks()     { return await supaFetch('tasks?select=*&order=position.asc') || []; },
+  async getDocs()        { return await supaFetch('documents?select=*&order=created_at.asc') || []; },
+  async getUsers()       { return await supaFetch('users?select=*&order=created_at.asc') || []; },
+  async getSettings()    { return await supaFetch('global_settings?select=*&limit=1'); },
+
+  async upsertProject(data) {
+    const method = data.id ? 'PATCH' : 'POST';
+    const path = data.id ? `projects?id=eq.${data.id}` : 'projects';
+    return await supaFetch(path, { method, body: JSON.stringify(data) });
+  },
+  async deleteProject(id) {
+    return await supaFetch(`projects?id=eq.${id}`, { method: 'DELETE', prefer: '' });
+  },
+  async upsertTasks(projectId, tasks) {
+    // Delete existing tasks for this project then reinsert
+    await supaFetch(`tasks?project_id=eq.${projectId}`, { method: 'DELETE', prefer: '' });
+    if (!tasks || !tasks.length) return;
+    const rows = tasks.map((t, i) => ({ id: t.id, project_id: projectId, phase: t.phase, name: t.name, done: t.done, position: i }));
+    return await supaFetch('tasks', { method: 'POST', body: JSON.stringify(rows) });
+  },
+  async updateTask(projectId, taskId, done) {
+    return await supaFetch(`tasks?project_id=eq.${projectId}&id=eq.${taskId}`, {
+      method: 'PATCH', body: JSON.stringify({ done, updated_at: new Date().toISOString() })
+    });
+  },
+  async updateProjectProgress(id, progress) {
+    return await supaFetch(`projects?id=eq.${id}`, {
+      method: 'PATCH', body: JSON.stringify({ progress, updated_at: new Date().toISOString() })
+    });
+  },
+  async updateProjectStatus(id, status, progress) {
+    return await supaFetch(`projects?id=eq.${id}`, {
+      method: 'PATCH', body: JSON.stringify({ status, progress, updated_at: new Date().toISOString() })
+    });
+  },
+  async upsertDoc(data) {
+    return await supaFetch('documents', { method: 'POST', body: JSON.stringify(data) });
+  },
+  async upsertUser(data) {
+    return await supaFetch('users', { method: 'POST', body: JSON.stringify(data) });
+  },
+  async deleteUser(id) {
+    return await supaFetch(`users?id=eq.${id}`, { method: 'DELETE', prefer: '' });
+  },
+  async saveSettings(s) {
+    return await supaFetch('global_settings?id=eq.1', { method: 'PATCH', body: JSON.stringify(s) });
+  },
+};
+
+// Convert DB row → app project object
+function dbToProject(row, tasks) {
+  return {
+    id: row.id, nom: row.nom, interop: row.interop,
+    etab: row.etab, etabType: row.etab_type, ville: row.ville, contact: row.contact,
+    chef: row.chef, desc: row.description, forfait: row.forfait,
+    protocole: row.protocole, protoStatus: row.proto_status,
+    budget: row.budget, forfaitAnnuel: row.forfait_annuel,
+    licences: row.licences, utilJour: row.util_jour, modules: row.modules,
+    po: row.date_po, launch: row.date_launch, param: row.date_param,
+    recette: row.date_recette, deploy: row.date_deploy, formation: row.date_formation,
+    status: row.status, progress: row.progress, retard: row.retard,
+    tasks: tasks || [],
+  };
+}
+
+// Convert app project → DB row
+function projectToDb(p) {
+  const row = {
+    nom: p.nom, interop: p.interop, etab: p.etab, etab_type: p.etabType,
+    ville: p.ville, contact: p.contact, chef: p.chef, description: p.desc,
+    forfait: p.forfait, protocole: p.protocole, proto_status: p.protoStatus,
+    budget: p.budget||0, forfait_annuel: p.forfaitAnnuel||0,
+    licences: p.licences||0, util_jour: p.utilJour||0, modules: p.modules,
+    date_po: p.po||null, date_launch: p.launch||null, date_param: p.param||null,
+    date_recette: p.recette||null, date_deploy: p.deploy||null, date_formation: p.formation||null,
+    status: p.status, progress: p.progress||0, retard: p.retard||0,
+    updated_at: new Date().toISOString(),
+  };
+  if (p.id && typeof p.id === 'string' && p.id.includes('-')) row.id = p.id;
+  return row;
+}
+
+function toggleForgot(){
+  const p=document.getElementById('forgot-panel');
+  p.classList.toggle('show');
+  if(p.classList.contains('show')){
+    const email=document.getElementById('li-email').value;
+    if(email) document.getElementById('forgot-email').value=email;
+  }
+}
+
+async function sendForgot(){
+  const email=(document.getElementById('forgot-email').value||'').trim().toLowerCase();
+  if(!email){showToast('Email requis','Entrez votre adresse email');return;}
+  // Simulate sending (real implementation needs Supabase Auth)
+  document.getElementById('forgot-sent-email').textContent=email;
+  document.getElementById('forgot-success').style.display='block';
+  document.getElementById('forgot-email').value='';
+  showToast('Email envoyé ✓',`Lien envoyé à ${email}`);
+}
+
+// ══ AUTH ══
+const USERS_AUTH={
+  'admin@calmedica.fr':{pwd:'admin123',role:'admin',name:'Admin Calmedica',initials:'AC'},
+  'chef@calmedica.fr':{pwd:'chef123',role:'chef',name:'Sophie Martin',initials:'SM'},
+  'lecteur@calmedica.fr':{pwd:'lecteur123',role:'lecteur',name:'Marie Leblanc',initials:'ML'},
+};
+let currentUser=null;
+
+function selRole(r,el){
+  document.querySelectorAll('.role-chip').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');
+  const m={admin:['admin@calmedica.fr','admin123'],chef:['chef@calmedica.fr','chef123'],lecteur:['lecteur@calmedica.fr','lecteur123']};
+  document.getElementById('li-email').value=m[r][0];
+  document.getElementById('li-pwd').value=m[r][1];
+}
+function quickLogin(r){selRole(r,document.getElementById('rc-'+r));doLogin();}
+function doLogin(){
+  const email=(document.getElementById('li-email').value||'').trim().toLowerCase();
+  const pwd=(document.getElementById('li-pwd').value||'').trim();
+  const u=USERS_AUTH[email];
+  if(!u||u.pwd!==pwd){document.getElementById('li-err').style.display='block';return;}
+  currentUser={email,...u};
+  document.getElementById('li-err').style.display='none';
+  document.getElementById('login-page').classList.add('view-hidden');
+  document.getElementById('app').classList.remove('view-hidden');
+  applyRole();
+  loadFromSupabase();
+}
+function doLogout(){
+  currentUser=null;
+  document.getElementById('app').classList.add('view-hidden');
+  document.getElementById('login-page').classList.remove('view-hidden');
+}
+function applyRole(){
+  const r=currentUser.role;
+  document.getElementById('h-avatar').textContent=currentUser.initials;
+  document.getElementById('h-badge').textContent={admin:'Admin',chef:'Chef de projet',lecteur:'Lecteur'}[r];
+  const canEdit=r==='admin'||r==='chef';
+  document.getElementById('btn-new').style.display=canEdit?'':'none';
+  document.getElementById('btn-admin').style.display=r==='admin'?'':'none';
+  // modal buttons updated dynamically in openCardPanel
+}
+
+const SLACK_FUNCTION_URL = 'https://bajbmvuilshhzomloxlg.supabase.co/functions/v1/slack-notify';
+
+async function sendSlackAlert(mode = 'check', projectId = null) {
+  try {
+    let url = `${SLACK_FUNCTION_URL}?mode=${mode}`;
+    if (projectId) url += `&project_id=${projectId}`;
+    const res = await fetch(url);
+    const data = await res.json();
+    if (data.ok) {
+      if (mode === 'test') showToast('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Message Slack envoyé !', 'Vérifiez votre canal Slack');
+      else if (mode === 'alert') showToast('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Alerte Slack envoyée', data.project || '');
+      else showToast(`📨 Slack : ${data.late || 0} retard(s), ${data.risk || 0} à risque`, 'Notifications envoyées');
+    } else {
+      showToast('⚠️ Slack non joignable', 'Vérifiez le webhook dans l\'admin');
+    }
+    return data;
+  } catch(e) {
+    showToast('⚠️ Erreur Slack', e.message);
+    return null;
+  }
+}
+
+
+async function loadFromSupabase() {
+  showToast('Chargement...', 'Connexion à la base de données');
+  try {
+    // Load settings
+    const settings = await DB.getSettings();
+    if (settings && settings[0]) {
+      const s = settings[0];
+      globalSettings.billingTrigger = s.billing_trigger || 'deploy';
+      globalSettings.billingTriggerLabel = s.billing_trigger_label || 'Déploiement (go-live)';
+      globalSettings.alertThresholdDays = s.alert_threshold_days || 7;
+      globalSettings.defaultDailyRate = s.default_daily_rate || 1200;
+      globalSettings.defaultUtilisationRate = s.default_utilisation_rate || 150;
+      globalSettings.slackChannel = s.slack_channel || '#project-tracker';
+      globalSettings.deployOffsetMonths = s.deploy_offset_months || 4;
+      globalSettings.paramOffsetMonths = s.param_offset_months || 2;
+    }
+    // Load projects + tasks
+    const [projRows, taskRows] = await Promise.all([DB.getProjects(), DB.getAllTasks()]);
+    if (projRows && projRows.length) {
+      projects = projRows.map(row => {
+        const pTasks = taskRows.filter(t => t.project_id === row.id)
+          .sort((a,b) => a.position - b.position)
+          .map(t => ({ id: t.id, phase: t.phase, name: t.name, done: t.done }));
+        // If no tasks yet, generate from interop template
+        const tasks = pTasks.length ? pTasks : makeTasks(row.interop || 'HL7');
+        return dbToProject(row, tasks);
+      });
+    } else {
+      // First run — seed demo data
+      await seedDemoData();
+    }
+    // Load docs
+    const docRows = await DB.getDocs();
+    if (docRows && docRows.length) {
+      docs = docRows.map(d => ({ id: d.id, name: d.name, cat: d.category, author: d.author, date: d.doc_date, icon: d.icon, desc: d.description }));
+    }
+    // Load users
+    const userRows = await DB.getUsers();
+    if (userRows && userRows.length) {
+      usersList = userRows.map(u => ({ id: u.id, name: u.name, role: u.role, email: u.email, initials: u.initials, projets: u.projets }));
+    }
+    showToast('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg> Connecté à Supabase', `${projects.length} projets chargés`);
+  } catch(e) {
+    console.error('Supabase load error:', e);
+    showToast('⚠️ Mode hors-ligne', 'Données locales utilisées');
+  }
+  renderBoard(); renderAlerts(); renderCosts(); renderDocs(); updateAlertCount();
+}
+
+async function seedDemoData() {
+  showToast('Initialisation...', 'Création des données de démonstration');
+  for (const p of projects) {
+    const row = projectToDb(p);
+    const result = await DB.upsertProject(row);
+    if (result && result[0]) {
+      const newId = result[0].id;
+      p.id = newId;
+      await DB.upsertTasks(newId, p.tasks);
+    }
+  }
+}
+
+
+let globalSettings={
+  billingTrigger:'deploy',billingTriggerLabel:'Déploiement (go-live)',
+  alertThresholdDays:7,defaultDailyRate:1200,defaultUtilisationRate:150,
+  slackChannel:'#project-tracker',
+  deployOffsetMonths:4,
+  paramOffsetMonths:2,
+};
+
+// ══ INTEROP TASKS ══
+const INTEROP_TASKS={
+  HL7:[
+    {id:'h1',phase:'Cadrage',name:'Réunion de lancement projet'},
+    {id:'h2',phase:'Cadrage',name:'Recueil des besoins HL7 / FHIR'},
+    {id:'h3',phase:'Cadrage',name:'Audit du système source (SIH / DPI)'},
+    {id:'h4',phase:'Analyse',name:'Identification des segments HL7 concernés'},
+    {id:'h5',phase:'Analyse',name:'Mapping des champs source → cible'},
+    {id:'h6',phase:'Technique',name:"Mise en place de l'environnement de test"},
+    {id:'h7',phase:'Technique',name:'Développement des connecteurs HL7'},
+    {id:'h8',phase:'Technique',name:'Tests unitaires des flux HL7'},
+    {id:'h9',phase:'Paramétrage',name:'Paramétrage des flux en production'},
+    {id:'h10',phase:'Recette',name:'Recette fonctionnelle avec le client'},
+    {id:'h11',phase:'Recette',name:'Correction des anomalies recette'},
+    {id:'h12',phase:'Go-live',name:'Formation des utilisateurs clés'},
+    {id:'h13',phase:'Go-live',name:'Bascule en production (go-live)'},
+    {id:'h14',phase:'Go-live',name:'Suivi post-déploiement J+30'},
+  ],
+  CSV:[
+    {id:'c1',phase:'Cadrage',name:'Réunion de lancement projet'},
+    {id:'c2',phase:'Cadrage',name:'Recueil des besoins import / export'},
+    {id:'c3',phase:'Analyse',name:'Analyse du format CSV source'},
+    {id:'c4',phase:'Analyse',name:'Définition du mapping des colonnes'},
+    {id:'c5',phase:'Analyse',name:'Règles de transformation et nettoyage'},
+    {id:'c6',phase:'Technique',name:"Développement du module d'import"},
+    {id:'c7',phase:'Technique',name:"Développement du module d'export"},
+    {id:'c8',phase:'Technique',name:'Tests de charge et volumétrie'},
+    {id:'c9',phase:'Paramétrage',name:'Paramétrage des planifications automatiques'},
+    {id:'c10',phase:'Recette',name:'Recette avec fichiers réels client'},
+    {id:'c11',phase:'Recette',name:'Validation des données importées'},
+    {id:'c12',phase:'Go-live',name:'Formation des équipes'},
+    {id:'c13',phase:'Go-live',name:'Mise en production'},
+    {id:'c14',phase:'Go-live',name:'Suivi post-déploiement J+30'},
+  ],
+  API:[
+    {id:'a1',phase:'Cadrage',name:'Réunion de lancement projet'},
+    {id:'a2',phase:'Cadrage',name:"Audit de l'API existante (doc, endpoints)"},
+    {id:'a3',phase:'Cadrage',name:"Définition des flux et contrats d'API"},
+    {id:'a4',phase:'Analyse',name:"Conception de l'architecture d'intégration"},
+    {id:'a5',phase:'Technique',name:'Mise en place environnement sandbox'},
+    {id:'a6',phase:'Technique',name:'Développement des connecteurs API'},
+    {id:'a7',phase:'Technique',name:'Gestion authentification (OAuth / JWT)'},
+    {id:'a8',phase:'Technique',name:"Tests unitaires et d'intégration"},
+    {id:'a9',phase:'Technique',name:'Tests de performance et sécurité'},
+    {id:'a10',phase:'Paramétrage',name:"Configuration de l'environnement production"},
+    {id:'a11',phase:'Recette',name:'Recette fonctionnelle et UAT client'},
+    {id:'a12',phase:'Recette',name:'Correction des anomalies'},
+    {id:'a13',phase:'Go-live',name:'Formation des équipes techniques'},
+    {id:'a14',phase:'Go-live',name:'Mise en production et monitoring'},
+    {id:'a15',phase:'Go-live',name:'Suivi post-déploiement J+30'},
+  ],
+};
+function makeTasks(interop,existing){
+  const tmpl=INTEROP_TASKS[interop]||INTEROP_TASKS.HL7;
+  if(existing&&existing.length)return tmpl.map(t=>{const ex=existing.find(e=>e.id===t.id);return{...t,done:ex?ex.done:false};});
+  return tmpl.map(t=>({...t,done:false}));
+}
+function taskPct(tasks){if(!tasks||!tasks.length)return 0;return Math.round((tasks.filter(t=>t.done).length/tasks.length)*100);}
+function curTaskIdx(tasks){if(!tasks)return -1;return tasks.findIndex(t=>!t.done);}
+
+// ══ DATA ══
+const today=new Date();
+function dFN(n){const d=new Date(today);d.setDate(d.getDate()+n);return d.toISOString().split('T')[0];}
+function dAgo(n){const d=new Date(today);d.setDate(d.getDate()-n);return d.toISOString().split('T')[0];}
+function dUntil(s){return Math.ceil((new Date(s)-today)/86400000);}
+function fmt(n){return new Intl.NumberFormat('fr-FR').format(Math.round(n))+' €';}
+function fD(s){if(!s)return'—';const d=new Date(s);return d.toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'numeric'});}
+function sLabel(s){return{launch:'Lancement','in-progress':'En cours',recette:'En recette',deployed:'Déployé',paused:'En pause'}[s]||s;}
+
+let projects=[
+  {id:1,nom:'IRIS v3',interop:'HL7',etab:'CHU de Lille',etabType:'CHU / CHR',ville:'Lille',contact:'Dr. Dupont',chef:'Sophie Martin',desc:'Module téléconsultation v3',forfait:'Forfait',protocole:'Standard Calmedica v2',protoStatus:'Signé',budget:240000,forfaitAnnuel:48000,licences:120,modules:'Téléconsultation, Messagerie, Agenda',po:'2024-10-15',launch:'2024-11-01',param:'2024-12-01',recette:'2025-01-10',deploy:'2025-01-28',formation:'2025-02-05',status:'deployed',progress:100,retard:18,tasks:makeTasks('HL7').map((t,i)=>({...t,done:i<12}))},
+  {id:2,nom:'Module Facturation',interop:'CSV',etab:'Clinique Saint-Jean',etabType:'Clinique privée',ville:'Lyon',contact:'M. Rossi',chef:'Julien Royer',desc:'Refonte module facturation',forfait:'Licence',protocole:'Protocole Express',protoStatus:'Validé',budget:156000,forfaitAnnuel:28000,licences:60,modules:'Facturation, Comptabilité',po:'2024-10-20',launch:'2024-11-15',param:'2024-12-20',recette:'2025-01-20',deploy:'2025-02-10',formation:'2025-02-20',status:'in-progress',progress:85,retard:5,tasks:makeTasks('CSV').map((t,i)=>({...t,done:i<10}))},
+  {id:3,nom:'API Sécurité',interop:'API',etab:'EHPAD Les Pins',etabType:'EHPAD',ville:'Bordeaux',contact:'Mme. Laurent',chef:'Marie Leblanc',desc:'API OAuth 2.0',forfait:'Forfait',protocole:'Standard Calmedica v2',protoStatus:'En cours de définition',budget:90000,forfaitAnnuel:18000,licences:30,modules:'Sécurité, Authentification',po:'2024-12-01',launch:'2025-01-10',param:'2025-02-10',recette:'2025-03-01',deploy:dFN(4),formation:dFN(14),status:'in-progress',progress:70,retard:0,tasks:makeTasks('API').map((t,i)=>({...t,done:i<9}))},
+  {id:4,nom:'App Mobile Patients',interop:'API',etab:'CH de Rouen',etabType:'CH (Centre Hospitalier)',ville:'Rouen',contact:'Dr. Martin',chef:'Thomas Girard',desc:'Application mobile iOS/Android',forfait:'Licence + utilisation',protocole:'Protocole Étendu',protoStatus:'Signé',budget:180000,forfaitAnnuel:36000,licences:200,utilJour:200,modules:'Mobile, Notifications, Agenda',po:dAgo(10),launch:dAgo(5),param:dFN(30),recette:dFN(50),deploy:dFN(60),formation:dFN(70),status:'launch',progress:15,retard:0,tasks:makeTasks('API').map((t,i)=>({...t,done:i<2}))},
+  {id:5,nom:'Dashboard Analytics',interop:'CSV',etab:'MSP du Vieux-Port',etabType:'MSP',ville:'Marseille',contact:'Dr. Blanc',chef:'Camille Petit',desc:'Tableaux de bord BI',forfait:'Forfait',protocole:'Standard Calmedica v2',protoStatus:'Validé',budget:75000,forfaitAnnuel:15000,licences:25,modules:'Analytics, Reporting',po:dAgo(20),launch:'2025-01-20',param:dFN(5),recette:dFN(10),deploy:dFN(12),formation:dFN(20),status:'in-progress',progress:55,retard:0,tasks:makeTasks('CSV').map((t,i)=>({...t,done:i<7}))},
+  {id:6,nom:'Portail RH',interop:'API',etab:'Clinique Pasteur',etabType:'Clinique privée',ville:'Toulouse',contact:'Mme. Simon',chef:'Nicolas Bernard',desc:'Gestion RH interne',forfait:'Licence',protocole:'Standard Calmedica v2',protoStatus:'Signé',budget:120000,forfaitAnnuel:24000,licences:80,modules:'RH, Planning, Congés',po:dAgo(30),launch:'2024-12-01',param:dFN(10),recette:dFN(20),deploy:dFN(30),formation:dFN(40),status:'in-progress',progress:40,retard:0,tasks:makeTasks('API').map((t,i)=>({...t,done:i<5}))},
+  {id:7,nom:'Intégration HL7',interop:'HL7',etab:'CHR de Metz',etabType:'CHU / CHR',ville:'Metz',contact:'Dr. Weber',chef:'Sophie Martin',desc:'Standard HL7 FHIR interopérabilité',forfait:'Forfait',protocole:'Protocole Migrations',protoStatus:'En attente client',budget:210000,forfaitAnnuel:42000,licences:150,modules:'HL7, FHIR, Interopérabilité',po:dAgo(3),launch:dAgo(2),param:dFN(30),recette:dFN(70),deploy:dFN(90),formation:dFN(100),status:'launch',progress:5,retard:0,tasks:makeTasks('HL7').map((t,i)=>({...t,done:i<1}))},
+];
+
+let docs=[
+  {id:1,name:'Charte projet Calmedica',cat:'process',author:'Direction',date:'2024-09-01',icon:'📋',desc:'Règles et standards projet'},
+  {id:2,name:'Template RACI',cat:'template',author:'PMO',date:'2024-10-15',icon:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>',desc:'Matrice de responsabilités'},
+  {id:3,name:'Guide déploiement',cat:'process',author:'Tech Team',date:'2024-11-20',icon:'🚀',desc:'Procédure mise en production'},
+  {id:4,name:'Référentiel coûts 2025',cat:'referentiel',author:'Finance',date:'2025-01-05',icon:'💶',desc:'Grille tarifaire interne'},
+  {id:5,name:'Template cahier des charges',cat:'template',author:'PMO',date:'2024-08-12',icon:'📝',desc:'Modèle CDC standard'},
+  {id:6,name:'Politique sécurité SI',cat:'referentiel',author:'RSSI',date:'2024-12-10',icon:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',desc:'Règles sécurité système'},
+];
+
+let usersList=[
+  {name:'Admin Calmedica',role:'admin',email:'admin@calmedica.fr',initials:'AC',projets:'Tous'},
+  {name:'Sophie Martin',role:'chef',email:'s.martin@calmedica.fr',initials:'SM',projets:'IRIS v3, HL7'},
+  {name:'Julien Royer',role:'chef',email:'j.royer@calmedica.fr',initials:'JR',projets:'Facturation'},
+  {name:'Marie Leblanc',role:'lecteur',email:'m.leblanc@calmedica.fr',initials:'ML',projets:'—'},
+];
+
+let editingId=null;
+
+// ══ BILLING HELPERS ══
+function getBillingDate(p){return{po:p.po,launch:p.launch,recette:p.recette,deploy:p.deploy}[globalSettings.billingTrigger]||p.deploy;}
+function getProjDur(p){const s=p.po||p.launch;if(!s||!p.deploy)return 1;return Math.ceil((new Date(p.deploy)-new Date(s))/86400000)||1;}
+function getDailyRate(p){
+  const f=(p.forfait||'').toLowerCase();
+  if(f==='licence'){return(p.forfaitAnnuel||p.budget||0)/365;}
+  if(f==='licence + utilisation'){return((p.forfaitAnnuel||0)/365)+(p.utilJour||globalSettings.defaultUtilisationRate||0);}
+  return p.budget?p.budget/getProjDur(p):globalSettings.defaultDailyRate;
+}
+function getDailyFormula(p){
+  const f=(p.forfait||'').toLowerCase();const dur=getProjDur(p);
+  if(f==='licence')return`${fmt(p.forfaitAnnuel||0)} annuel ÷ 365 j`;
+  if(f==='licence + utilisation'){const u=p.utilJour||globalSettings.defaultUtilisationRate;return`(${fmt(p.forfaitAnnuel||0)}÷365) + ${fmt(u)}/j`;}
+  return`${fmt(p.budget||0)} ÷ ${dur} j (PO→Déploi)`;
+}
+function calcCost(p){if(!p.retard||p.retard<=0)return 0;return getDailyRate(p)*p.retard;}
+function statusColor(p){if(p.retard>0)return'overdue';const d=dUntil(p.deploy);return(d<=7&&d>=0)?'warning':'ok';}
+function visibleProjects(){if(!currentUser)return projects;if(currentUser.role==='chef')return projects.filter(p=>p.chef===currentUser.name);return projects;}
+
+// ══ VIEWS ══
+const VIEWS=['board','costs','alerts','docs'];
+function showView(name){
+  document.getElementById('view-board').style.display=name==='board'?'flex':'none';
+  ['costs','alerts','docs'].forEach(v=>{
+    const el=document.getElementById('view-'+v);
+    if(el)el.classList.toggle('view-hidden',v!==name);
+  });
+  VIEWS.forEach(v=>{const b=document.getElementById('nav-'+v);if(b)b.classList.toggle('active',v===name);});
+  if(name==='costs')renderCosts();
+  if(name==='alerts'){renderAlerts();initSlackConfig();}
+  if(name==='docs')renderDocs();
+}
+
+// ══ BOARD RENDERING ══
+let COLS=[
+  {key:'launch',label:'Lancement',color:'#36b0b6'},
+  {key:'in-progress',label:'En cours',color:'#b87400'},
+  {key:'recette',label:'En recette',color:'#5b4cc0'},
+  {key:'deployed',label:'Déployé',color:'#1f845a'},
+];
+const INTEROP_COLORS={HL7:'#5b21b6',CSV:'#065f46',API:'#1d4ed8'};
+
+let dragId=null;
+let addListColor='#36b0b6';
+
+// ══ ADD LIST (étape) ══
+function openAddListForm(){
+  document.getElementById('btn-add-list').style.display='none';
+  const form=document.getElementById('add-list-form');
+  form.classList.add('open');
+  setTimeout(()=>document.getElementById('add-list-input').focus(),50);
+  // Scroll canvas to end to show form
+  const canvas=document.getElementById('board-canvas');
+  setTimeout(()=>canvas.scrollTo({left:canvas.scrollWidth,behavior:'smooth'}),100);
+}
+function closeAddListForm(){
+  document.getElementById('btn-add-list').style.display='';
+  const form=document.getElementById('add-list-form');
+  form.classList.remove('open');
+  document.getElementById('add-list-input').value='';
+}
+function addListKeydown(e){
+  if(e.key==='Enter')submitAddList();
+  if(e.key==='Escape')closeAddListForm();
+}
+function pickListColor(el){
+  document.querySelectorAll('.col-color-pick').forEach(c=>c.style.border='3px solid transparent');
+  el.style.border='3px solid var(--text)';
+  addListColor=el.dataset.color;
+}
+function submitAddList(){
+  const label=document.getElementById('add-list-input').value.trim();
+  if(!label){document.getElementById('add-list-input').focus();return;}
+  // Generate unique key from label
+  const key='col-'+label.toLowerCase().replace(/[^a-z0-9]/g,'-').replace(/-+/g,'-')+'-'+Date.now().toString().slice(-4);
+  COLS.push({key,label,color:addListColor});
+  closeAddListForm();
+  renderBoard();
+  // Scroll to new col
+  setTimeout(()=>{
+    const canvas=document.getElementById('board-canvas');
+    canvas.scrollTo({left:canvas.scrollWidth,behavior:'smooth'});
+  },100);
+  showToast('Étape ajoutée ✓',label);
+}
+
+// ══ COLUMN MENU ══
+function toggleColMenu(e, id){
+  e.stopPropagation();
+  const menu=document.getElementById(id);
+  const isOpen=menu.classList.contains('open');
+  // Close all
+  document.querySelectorAll('.col-dropdown').forEach(m=>m.classList.remove('open'));
+  if(!isOpen) menu.classList.add('open');
+}
+// Close menus on outside click
+document.addEventListener('click',()=>document.querySelectorAll('.col-dropdown').forEach(m=>m.classList.remove('open')));
+
+function focusColRename(key){
+  document.querySelectorAll('.col-dropdown').forEach(m=>m.classList.remove('open'));
+  // Find the input in this col header
+  const canvas=document.getElementById('board-canvas');
+  const cols=canvas.querySelectorAll('.k-col');
+  cols.forEach(colEl=>{
+    if(colEl.dataset.status===key){
+      const input=colEl.querySelector('.k-col-title-input');
+      if(input){input.focus();input.select();}
+    }
+  });
+}
+
+function renameCol(key, newLabel){
+  const label=(newLabel||'').trim();
+  if(!label)return;
+  const col=COLS.find(c=>c.key===key);
+  if(col&&label!==col.label){
+    col.label=label;
+    showToast('Étape renommée ✓',label);
+    // Update count div only, no full re-render needed
+  }
+}
+
+function deleteCol(key){
+  document.querySelectorAll('.col-dropdown').forEach(m=>m.classList.remove('open'));
+  const col=COLS.find(c=>c.key===key);
+  if(!col)return;
+  const projCount=projects.filter(p=>p.status===key).length;
+  const msg=projCount>0
+    ?`Supprimer l'étape "${col.label}" ?\n${projCount} projet(s) seront déplacés vers "Lancement".`
+    :`Supprimer l'étape "${col.label}" ?`;
+  if(!confirm(msg))return;
+  // Move projects to first col
+  projects.forEach(p=>{if(p.status===key)p.status=COLS[0]?.key||'launch';});
+  COLS=COLS.filter(c=>c.key!==key);
+  renderBoard();
+  showToast('Étape supprimée','');
+}
+
+
+function renderBoard(){
+  const canvas=document.getElementById('board-canvas');
+  const addBtn=document.getElementById('btn-add-list');
+  // Remove all cols
+  canvas.querySelectorAll('.k-col').forEach(c=>c.remove());
+  const vp=visibleProjects();
+  COLS.forEach(col=>{
+    const projs=vp.filter(p=>p.status===col.key);
+    const colEl=document.createElement('div');
+    colEl.className='k-col';
+    colEl.dataset.status=col.key;
+    // Header with dropdown menu
+    colEl.innerHTML=`<div class="k-col-header">
+      <div class="k-col-dot" style="background:${col.color}"></div>
+      <input class="k-col-title-input" value="${col.label}" onblur="renameCol('${col.key}',this.value)" onkeydown="if(event.key==='Enter')this.blur()">
+      <div class="k-col-count">${projs.length}</div>
+      <div class="col-menu-wrap">
+        <button class="k-col-menu" onclick="toggleColMenu(event,'col-menu-${col.key}')">···</button>
+        <div class="col-dropdown" id="col-menu-${col.key}">
+          <button class="col-dropdown-item" onclick="focusColRename('${col.key}')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg> Renommer</button>
+          <div class="col-dropdown-sep"></div>
+          <button class="col-dropdown-item del" onclick="deleteCol('${col.key}')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg> Supprimer cette étape</button>
+        </div>
+      </div>
+    </div><div class="k-cards" id="cards-${col.key}"></div>
+    <button class="k-add-card" onclick="openProjectForm(null)"><span style="font-size:16px">＋</span> Ajouter une carte</button>`;
+    // Drop zone
+    colEl.addEventListener('dragover',e=>{e.preventDefault();colEl.classList.add('col-drag-over');});
+    colEl.addEventListener('dragleave',e=>{if(!colEl.contains(e.relatedTarget))colEl.classList.remove('col-drag-over');});
+    colEl.addEventListener('drop',async e=>{
+      e.preventDefault();colEl.classList.remove('col-drag-over');
+      const pid=e.dataTransfer.getData('text/plain');
+      const proj=projects.find(x=>x.id==pid);
+      if(!proj||proj.status===col.key)return;
+      const old=proj.status;
+      proj.status=col.key;
+      if(col.key==='deployed')proj.progress=100;
+      await DB.updateProjectStatus(proj.id, proj.status, proj.progress);
+      showToast(`${proj.nom} déplacé`,`${sLabel(old)} → ${col.label}`);
+      renderBoard();updateAlertCount();
+    });
+    canvas.insertBefore(colEl,addBtn);
+    // Cards
+    const cardsEl=colEl.querySelector('.k-cards');
+    projs.forEach(p=>cardsEl.appendChild(makeCard(p)));
+  });
+}
+
+function makeCard(p){
+  const du=dUntil(p.deploy);
+  const pct=taskPct(p.tasks);
+  const card=document.createElement('div');
+
+  const isLate=p.retard>0;
+  const isRisk=!isLate&&du<=7&&du>=0;
+  const bandColor=isLate?'var(--fire)':isRisk?'var(--warn)':'var(--ok)';
+  const statusTextColor=isLate?'var(--danger)':isRisk?'var(--warn)':'var(--ok)';
+
+  let cardClass='k-card';
+  if(isLate) cardClass+=' has-retard';
+  else if(isRisk) cardClass+=' has-warning';
+  else cardClass+=` status-${p.status}`;
+  card.className=cardClass;
+  card.draggable=true;
+  card.dataset.id=p.id;
+
+  // Chef avatar
+  const chefInitials=(p.chef||'—').split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  const avatarColors=['#36b0b6','#7c3aed','#059669','#2563eb','#d97706','#c9372c'];
+  const avatarColor=avatarColors[(p.chef||'').length%avatarColors.length];
+
+  // Produits badges
+  const PRODUIT_DEF={
+    memoquest:{label:'MemoQuest',cls:'p-memoquest',icon:'🧠'},
+    memoswap:{label:'MemoSwap',cls:'p-memoswap',icon:'🔄'},
+    qualiquest:{label:'QualiQuest',cls:'p-qualiquest',icon:'✅'},
+    memomatrix:{label:'MemoMatrix',cls:'p-memomatrix',icon:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>'},
+  };
+  const produits=Array.isArray(p.produits)?p.produits:(typeof p.produits==='string'&&p.produits?[p.produits]:[]);
+  const produitsHtml=produits.length
+    ? produits.map(pr=>{const d=PRODUIT_DEF[pr.toLowerCase()]||{label:pr,cls:'b-gray',icon:'📦'};return`<span class="produit-chip ${d.cls}">${d.icon} ${d.label}</span>`;}).join('')
+    : '<span class="produit-chip" style="background:var(--bg3);color:var(--muted2)">— Produit non défini</span>';
+
+  const interopColor={HL7:'#7c3aed',CSV:'#059669',API:'#2563eb'}[p.interop]||'#626f86';
+
+  card.innerHTML=`
+    <div style="padding:12px 13px 12px;position:relative;">
+      <!-- Chef avatar top-right -->
+      <div class="chef-avatar" style="position:absolute;top:12px;right:12px;background:${avatarColor}" title="${p.chef||'—'}">${chefInitials}</div>
+
+      <!-- Établissement en H1 -->
+      <div style="font-family:var(--display);font-size:17px;font-weight:700;color:var(--text);line-height:1.2;margin-bottom:4px;padding-right:38px">${p.etab||'—'}</div>
+
+      <!-- Produits -->
+      <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:9px">${produitsHtml}</div>
+
+      <!-- Séparateur -->
+      <div style="height:1px;background:var(--border);margin-bottom:9px"></div>
+
+      <!-- Nom du projet -->
+      <div style="font-size:12.5px;color:var(--muted);margin-bottom:8px;line-height:1.3">
+        <span style="font-weight:600;color:var(--text)">${p.nom}</span>
+      </div>
+
+      <!-- Footer : statut + interop -->
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+        <span style="font-size:10.5px;padding:2px 8px;border-radius:20px;font-weight:600;background:${bandColor}15;color:${statusTextColor}">${isLate?'Retard · '+p.retard+'j':isRisk?'J−'+du:'À jour'}</span>
+        <span style="font-size:10.5px;padding:2px 8px;border-radius:20px;background:${interopColor}12;color:${interopColor};font-weight:600">${p.interop}</span>
+      </div>
+
+      <!-- Progress bar -->
+      <div style="height:3px;background:var(--bg3);border-radius:2px;margin-top:9px;overflow:hidden">
+        <div style="height:100%;width:${pct}%;background:${bandColor};border-radius:2px;transition:width .3s"></div>
+      </div>
+    </div>`;
+
+  card.addEventListener('click',()=>{if(!card.classList.contains('dragging'))openCardPanel(p.id);});
+  card.addEventListener('dragstart',e=>{
+    dragId=p.id;card.classList.add('dragging');
+    e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',p.id);
+  });
+  card.addEventListener('dragend',()=>{
+    card.classList.remove('dragging');
+    document.querySelectorAll('.k-col').forEach(c=>c.classList.remove('col-drag-over'));
+  });
+  return card;
+}
+
+// ══ CARD DETAIL MODAL ══
+let currentCardId=null;
+
+function openCardPanel(id){
+  const p=projects.find(x=>x.id===id);if(!p)return;
+  currentCardId=id;
+  const canEdit=currentUser&&(currentUser.role==='admin'||currentUser.role==='chef');
+  const isAdmin=currentUser&&currentUser.role==='admin';
+  document.getElementById('cm-edit-btn').style.display=canEdit?'':'none';
+  document.getElementById('cm-del-btn').style.display=canEdit?'':'none';
+
+  // Header color
+  const topColor=p.retard>0
+    ?'linear-gradient(135deg,var(--fire),#c93200)'
+    :p.status==='deployed'
+      ?'linear-gradient(135deg,var(--ok),#0d5c38)'
+      :'linear-gradient(135deg,var(--teal),var(--teal3))';
+  document.getElementById('card-modal-top').style.background=topColor;
+  document.getElementById('card-modal-title').textContent=p.nom;
+
+  const cost=calcCost(p);const pct=taskPct(p.tasks);const rate=getDailyRate(p);
+  const interopMap={HL7:'b-hl7',CSV:'b-csv',API:'b-api'};
+  const statusMap={launch:'b-teal','in-progress':'b-warn',recette:'b-purple',deployed:'b-ok',paused:'b-gray'};
+
+  // ── Timeline 3 étapes ──
+  const SVG_PO    = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>';
+  const SVG_PARAM = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
+  const SVG_DEPLOY= '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>';
+
+  // Auto-calcul des dates manquantes depuis PO + offsets admin
+  const poDate = p.po ? new Date(p.po) : null;
+  function addMonths(d, m){ const r=new Date(d); r.setMonth(r.getMonth()+m); return r.toISOString().split('T')[0]; }
+  const paramDate  = p.param  || (poDate ? addMonths(poDate, globalSettings.paramOffsetMonths||2)  : null);
+  const deployDate = p.deploy || (poDate ? addMonths(poDate, globalSettings.deployOffsetMonths||4) : null);
+
+  // Étape status
+  const today2=new Date();
+  function stepCls(dateStr, isLast){
+    if(!dateStr)return'';
+    const d=new Date(dateStr);
+    if(d<today2) return 'done';
+    if(isLast&&p.retard>0) return 'late';
+    if(Math.ceil((d-today2)/86400000)<=14) return 'active';
+    return '';
+  }
+  const s0=p.po?'done':'';
+  const s1=stepCls(paramDate,false);
+  const s2=stepCls(deployDate,true);
+
+  // Delta deploy vs estimated
+  let deployDelta='';
+  if(p.retard>0) deployDelta=`<div class="cmt-delta late">+${p.retard}j retard</div>`;
+  else if(deployDate&&dUntil(deployDate)>=0) deployDelta=`<div class="cmt-delta ok">J−${dUntil(deployDate)}</div>`;
+
+  // Progress bar width
+  const prog = s0==='done'&&s1==='done'&&s2==='done' ? 100 : s0==='done'&&s1==='done' ? 66 : s0==='done' ? 33 : 0;
+
+  const tlHtml=`
+    <div class="cm-timeline" style="position:relative">
+      <div class="cm-timeline-prog" style="width:${prog}%"></div>
+      <div class="cmt-step">
+        <div class="cmt-dot ${s0||'idle'}">${SVG_PO}</div>
+        <div class="cmt-label">PO</div>
+        <div class="cmt-date ${p.po?'':'empty'}">${p.po?fD(p.po):'À définir'}</div>
+      </div>
+      <div class="cmt-step">
+        <div class="cmt-dot ${s1||'idle'}">${SVG_PARAM}</div>
+        <div class="cmt-label">Paramétrage</div>
+        <div class="cmt-date ${p.param?'':'empty'}">${paramDate?fD(paramDate):'—'}</div>
+        ${!p.param&&paramDate?'<div class="cmt-delta" style="color:var(--muted2);font-size:9.5px">estimé</div>':''}
+      </div>
+      <div class="cmt-step">
+        <div class="cmt-dot ${s2||'idle'}">${SVG_DEPLOY}</div>
+        <div class="cmt-label">Déploiement</div>
+        <div class="cmt-date ${p.deploy?'':'empty'}">${deployDate?fD(deployDate):'—'}</div>
+        ${!p.deploy&&deployDate?'<div class="cmt-delta" style="color:var(--muted2);font-size:9.5px">estimé +${globalSettings.deployOffsetMonths||4}m</div>':''}
+        ${deployDelta}
+      </div>
+    </div>`;
+
+
+  // Tasks
+  const cur=curTaskIdx(p.tasks);
+  let lastPhase='';
+  const tasksHtml=p.tasks&&p.tasks.length?`
+    <div class="cm-task-progress">
+      <div class="cm-tpr-val">${pct}%</div>
+      <div class="cm-tpr-track"><div class="cm-tpr-fill" style="width:${pct}%;background:${p.retard>0?'var(--fire)':'var(--teal)'}"></div></div>
+      <span style="font-size:11.5px;color:var(--muted)">${p.tasks.filter(t=>t.done).length} / ${p.tasks.length}</span>
+    </div>
+    ${p.tasks.map((t,i)=>{
+      let cls='cm-task-item';if(t.done)cls+=' done';else if(i===cur)cls+=' cur';
+      let ph='';if(t.phase!==lastPhase){ph=`<div class="cm-phase-hdr">${t.phase}</div>`;lastPhase=t.phase;}
+      const onclick=canEdit?`onclick="toggleTask('${p.id}','${t.id}')"`:''
+      return `${ph}<div class="${cls}" ${onclick}><div class="cm-task-check">${t.done?'✓':''}</div><div class="cm-task-name">${t.name}</div>${i===cur?'<span class="cm-cur-badge">En cours</span>':''}</div>`;
+    }).join('')}`:'<div style="color:var(--muted);font-size:13px;padding:10px 0">Aucune tâche définie.</div>';
+
+  document.getElementById('card-modal-main').innerHTML=`
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px">
+      <span class="badge b-teal"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v4"/><path d="M14 14h-4"/><path d="M14 18h-4"/><path d="M14 8h-4"/><path d="M18 12h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h2"/><path d="M18 22V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v18"/></svg> ${p.etab}</span>
+      <span class="badge ${statusMap[p.status]||'b-gray'}">${sLabel(p.status)}</span>
+      <span class="badge ${interopMap[p.interop]||'b-gray'}">${p.interop}</span>
+      <span class="badge b-gray"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg> ${p.forfait}</span>
+      ${p.retard>0?`<span class="badge b-fire">⚠ +${p.retard}j retard</span>`:''}
+    </div>
+
+    <div class="cm-section">
+      <div class="cm-section-title">Cycle de vie</div>
+      ${tlHtml}
+    </div>
+
+    <div class="cm-section">
+      <div class="cm-section-title">Établissement & Équipe</div>
+      <div class="cm-grid">
+        <div class="cm-item hl"><div class="cm-item-label">Établissement</div><div class="cm-item-val">${p.etab}</div></div>
+        <div class="cm-item"><div class="cm-item-label">Ville</div><div class="cm-item-val">${p.ville||'—'}</div></div>
+        <div class="cm-item"><div class="cm-item-label">Contact référent</div><div class="cm-item-val">${p.contact||'—'}</div></div>
+        <div class="cm-item"><div class="cm-item-label">Chef de projet</div><div class="cm-item-val">${p.chef}</div></div>
+      </div>
+    </div>
+
+    ${isAdmin ? `
+    <div class="cm-accordion" id="cm-budget-accordion">
+      <div class="cm-accordion-header" onclick="toggleBudgetAccordion()">
+        <span style="font-size:16px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+        <span class="cm-accordion-title">Budget & Facturation</span>
+        ${cost>0?`<span class="cm-accordion-badge" style="background:var(--fireL);color:var(--fire)">− ${fmt(cost)}</span>`:`<span class="cm-accordion-badge" style="background:var(--tealL);color:var(--teal3)">${fmt(p.budget)}</span>`}
+        <span class="cm-accordion-badge admin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Admin</span>
+        <span class="cm-accordion-chevron">▼</span>
+      </div>
+      <div class="cm-accordion-body" id="cm-budget-body">
+        <div class="cm-grid">
+          <div class="cm-item hl"><div class="cm-item-label">Budget projet</div><div class="cm-item-val big c-teal">${fmt(p.budget)}</div></div>
+          <div class="cm-item hl"><div class="cm-item-label">Taux / jour (${p.forfait})</div><div class="cm-item-val big c-teal">${fmt(rate)}/j</div></div>
+          <div class="cm-item"><div class="cm-item-label">Forfait annuel</div><div class="cm-item-val">${p.forfaitAnnuel?fmt(p.forfaitAnnuel):'—'}</div></div>
+          <div class="cm-item"><div class="cm-item-label">Licences</div><div class="cm-item-val">${p.licences||'—'}</div></div>
+          <div class="cm-item" style="grid-column:1/-1"><div class="cm-item-label">Formule de calcul</div><div style="font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-top:2px">${getDailyFormula(p)}</div></div>
+          ${cost>0?`<div class="cm-item fi" style="grid-column:1/-1"><div class="cm-item-label">⚠ Coût du retard (${p.retard}j × ${fmt(rate)}/j)</div><div class="cm-item-val big c-fire">− ${fmt(cost)}</div></div>`:''}
+        </div>
+      </div>
+    </div>` : `
+    <div class="cm-accordion" style="cursor:default;opacity:.7">
+      <div class="cm-accordion-header" style="cursor:default">
+        <span style="font-size:16px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+        <span class="cm-accordion-title">Budget & Facturation</span>
+        <span class="cm-accordion-badge admin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Admin uniquement</span>
+      </div>
+    </div>`}
+
+    ${p.desc?`<div class="cm-section"><div class="cm-section-title">Description</div><div style="font-size:13px;color:var(--muted);line-height:1.7;background:var(--bg2);border-radius:var(--r);padding:11px 13px;border:1px solid var(--border)">${p.desc}</div></div>`:''}
+
+    <div class="cm-section">
+      <div class="cm-section-title">Tâches — ${p.interop}</div>
+      ${tasksHtml}
+    </div>`;
+
+  document.getElementById('card-modal-overlay').classList.add('open');
+}
+
+function toggleBudgetAccordion(){
+  const acc=document.getElementById('cm-budget-accordion');
+  const body=document.getElementById('cm-budget-body');
+  if(!acc||!body)return;
+  const isOpen=acc.classList.toggle('open');
+  body.classList.toggle('open',isOpen);
+}
+
+function closeCardPanel(){
+  document.getElementById('card-modal-overlay').classList.remove('open');
+}
+
+function closeCardPanelIfBg(e){
+  if(e.target===document.getElementById('card-modal-overlay')) closeCardPanel();
+}
+
+// ══ CREATE FROM TEMPLATE ══
+function createFromTemplate(interop){
+  // Pre-fill form with interop and open it
+  openProjectForm(null);
+  // Set interop
+  document.getElementById('f-interop').value=interop;
+  document.querySelectorAll('.ib').forEach(b=>b.classList.remove('sel'));
+  const ibMap={HL7:'ib-hl7',CSV:'ib-csv',API:'ib-api'};
+  const ibEl=document.getElementById(ibMap[interop]);
+  if(ibEl)ibEl.classList.add('sel');
+  updateTauxPreview();
+  // Highlight template card
+  document.querySelectorAll('.tpl-card').forEach(c=>c.classList.remove('sel'));
+  const tplMap={HL7:'tpl-hl7',CSV:'tpl-csv',API:'tpl-api'};
+  const tplEl=document.getElementById(tplMap[interop]);
+  if(tplEl)tplEl.classList.add('sel');
+  showToast(`Modèle ${interop} chargé`,`${INTEROP_TASKS[interop].length} tâches prêtes`);
+}
+
+async function toggleTask(projectId,taskId){
+  const p=projects.find(x=>x.id===projectId);if(!p||!p.tasks)return;
+  const t=p.tasks.find(x=>x.id===taskId);if(!t)return;
+  t.done=!t.done;
+  p.progress=taskPct(p.tasks);
+  // Persist to Supabase
+  await Promise.all([
+    DB.updateTask(projectId, taskId, t.done),
+    DB.updateProjectProgress(projectId, p.progress)
+  ]);
+  openCardPanel(projectId);renderBoard();updateAlertCount();
+}
+
+async function deleteCurrentProject(){
+  if(!currentCardId)return;
+  const p=projects.find(x=>x.id===currentCardId);if(!p)return;
+  if(!confirm(`Supprimer "${p.nom}" ?\nCette action est irréversible.`))return;
+  await DB.deleteProject(currentCardId);
+  projects=projects.filter(x=>x.id!==currentCardId);
+  currentCardId=null;closeCardPanel();renderBoard();renderCosts();updateAlertCount();
+  showToast('Projet supprimé','');
+}
+
+function editCurrentProject(){
+  if(!currentCardId)return;
+  closeCardPanel();
+  openProjectForm(currentCardId);
+}
+
+// ══ PROJECT FORM ══
+function openProjectForm(id){
+  editingId=id;
+  document.getElementById('ff-title').textContent=id?'Modifier le projet':'Nouveau projet';
+  if(id){
+    const p=projects.find(x=>x.id===id);if(!p)return;
+    document.getElementById('f-etab').value=p.etab||'';
+    document.getElementById('f-etabtype').value=p.etabType||'CHU / CHR';
+    document.getElementById('f-ville').value=p.ville||'';
+    document.getElementById('f-contact').value=p.contact||'';
+    document.getElementById('f-nom').value=p.nom||'';
+    document.getElementById('f-chef').value=p.chef||'Sophie Martin';
+    updateChefPreview();
+    // Load produits
+    const pr=Array.isArray(p.produits)?p.produits:(typeof p.produits==='string'&&p.produits?p.produits.split(','):[]);
+    setProduits(pr);
+    document.getElementById('f-desc').value=p.desc||'';
+    document.getElementById('f-forfait').value=p.forfait||'Forfait';
+    document.getElementById('f-protocole').value=p.protocole||'Standard Calmedica v2';
+    document.getElementById('f-protostatus').value=p.protoStatus||'En cours de définition';
+    document.getElementById('f-budget').value=p.budget||'';
+    document.getElementById('f-annuel').value=p.forfaitAnnuel||'';
+    document.getElementById('f-licences').value=p.licences||'';
+    document.getElementById('f-utiljour').value=p.utilJour||150;
+    document.getElementById('f-modules').value=p.modules||'';
+    document.getElementById('f-po').value=p.po||'';
+    document.getElementById('f-launch').value=p.launch||'';
+    document.getElementById('f-param').value=p.param||'';
+    document.getElementById('f-recette').value=p.recette||'';
+    document.getElementById('f-deploy').value=p.deploy||'';
+    document.getElementById('f-formation').value=p.formation||'';
+    document.getElementById('f-status').value=p.status||'launch';
+    document.getElementById('f-progress').value=p.progress||0;
+    document.getElementById('f-retard').value=p.retard||0;
+    document.getElementById('f-interop').value=p.interop||'HL7';
+    document.querySelectorAll('.ib').forEach(b=>b.classList.remove('sel'));
+    const ibMap={HL7:'ib-hl7',CSV:'ib-csv',API:'ib-api'};
+    const ibEl=document.getElementById(ibMap[p.interop||'HL7']);
+    if(ibEl)ibEl.classList.add('sel');
+  } else {
+    ['f-etab','f-ville','f-contact','f-nom','f-desc','f-budget','f-annuel','f-licences','f-modules','f-po','f-launch','f-param','f-recette','f-deploy','f-formation'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+    document.getElementById('f-progress').value=0;document.getElementById('f-retard').value=0;
+    document.getElementById('f-interop').value='HL7';
+    clearProduits();
+    updateChefPreview();
+    document.querySelectorAll('.ib').forEach(b=>b.classList.remove('sel'));
+    document.getElementById('ib-hl7').classList.add('sel');
+    ['tl0','tl1','tl2','tl3','tl4'].forEach(i=>{const el=document.getElementById(i);if(el)el.className='tlp-dot';});
+    ['tld0','tld1','tld2','tld3','tld4'].forEach(i=>{const el=document.getElementById(i);if(el)el.textContent='—';});
+  }
+  updateTimeline();updateTauxPreview();
+  document.getElementById('ff-overlay').classList.add('open');
+}
+function closeProjectForm(){document.getElementById('ff-overlay').classList.remove('open');}
+
+async function saveProject(){
+  const nom=document.getElementById('f-nom').value.trim();
+  const etab=document.getElementById('f-etab').value.trim();
+  if(!nom||!etab){showToast('Champs requis','Nom et établissement obligatoires');return;}
+  const interop=document.getElementById('f-interop').value||'HL7';
+  const data={
+    nom,etab,etabType:document.getElementById('f-etabtype').value,
+    ville:document.getElementById('f-ville').value,contact:document.getElementById('f-contact').value,
+    chef:document.getElementById('f-chef').value,desc:document.getElementById('f-desc').value,
+    forfait:document.getElementById('f-forfait').value,protocole:document.getElementById('f-protocole').value,
+    protoStatus:document.getElementById('f-protostatus').value,
+    budget:parseInt(document.getElementById('f-budget').value)||0,
+    forfaitAnnuel:parseInt(document.getElementById('f-annuel').value)||0,
+    licences:parseInt(document.getElementById('f-licences').value)||0,
+    utilJour:parseInt(document.getElementById('f-utiljour').value)||0,
+    modules:document.getElementById('f-modules').value,
+    produits:(document.getElementById('f-produits').value||'').split(',').filter(Boolean),
+    po:document.getElementById('f-po').value||null,launch:document.getElementById('f-launch').value||null,
+    param:document.getElementById('f-param').value||null,recette:document.getElementById('f-recette').value||null,
+    deploy:document.getElementById('f-deploy').value||null,formation:document.getElementById('f-formation').value||null,
+    status:document.getElementById('f-status').value,
+    progress:parseInt(document.getElementById('f-progress').value)||0,
+    retard:parseInt(document.getElementById('f-retard').value)||0,
+    interop,
+  };
+  if(editingId){
+    const ex=projects.find(p=>p.id===editingId);
+    const tasks=data.interop!==ex?.interop?makeTasks(data.interop):makeTasks(data.interop,ex?.tasks);
+    data.id=editingId;
+    await DB.upsertProject(projectToDb(data));
+    await DB.upsertTasks(editingId,tasks);
+    const idx=projects.findIndex(p=>p.id===editingId);
+    if(idx>=0) projects[idx]={...ex,...data,tasks};
+    showToast('Projet mis à jour ✓',nom);
+    editingId=null;
+  } else {
+    const tasks=makeTasks(interop);
+    const row=projectToDb(data);
+    const result=await DB.upsertProject(row);
+    if(result&&result[0]){
+      data.id=result[0].id;
+      await DB.upsertTasks(data.id,tasks);
+    } else { data.id=Date.now().toString(); }
+    data.tasks=tasks;
+    projects.push(data);
+    showToast('Projet créé ✓',nom);
+  }
+  closeProjectForm();renderBoard();renderCosts();updateAlertCount();
+}
+
+// ══ TIMELINE & TAUX PREVIEW ══
+// ══ PRODUITS ══
+const PRODUIT_COLORS=['#36b0b6','#7c3aed','#059669','#2563eb','#d97706','#c9372c'];
+const PRODUIT_SEL_CLASS={memoquest:'sel-mq',memoswap:'sel-ms',qualiquest:'sel-qq',memomatrix:'sel-mm'};
+
+function toggleProduit(key, el, selClass){
+  el.classList.toggle(selClass);
+  updateProduitsInput();
+}
+function updateProduitsInput(){
+  const sel=[];
+  Object.keys(PRODUIT_SEL_CLASS).forEach(k=>{
+    const el=document.getElementById('pt-'+k);
+    if(el&&el.classList.contains(PRODUIT_SEL_CLASS[k])) sel.push(k);
+  });
+  document.getElementById('f-produits').value=sel.join(',');
+}
+function setProduits(arr){
+  Object.keys(PRODUIT_SEL_CLASS).forEach(k=>{
+    const el=document.getElementById('pt-'+k);
+    if(!el)return;
+    el.classList.remove(PRODUIT_SEL_CLASS[k]);
+    if(arr&&arr.includes(k)) el.classList.add(PRODUIT_SEL_CLASS[k]);
+  });
+  document.getElementById('f-produits').value=(arr||[]).join(',');
+}
+function clearProduits(){
+  Object.keys(PRODUIT_SEL_CLASS).forEach(k=>{
+    const el=document.getElementById('pt-'+k);
+    if(el) el.classList.remove(PRODUIT_SEL_CLASS[k]);
+  });
+  document.getElementById('f-produits').value='';
+}
+
+// ══ CHEF PREVIEW ══
+function updateChefPreview(){
+  const chef=document.getElementById('f-chef')?.value||'';
+  const initials=chef.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2)||'?';
+  const colors=['#36b0b6','#7c3aed','#059669','#2563eb','#d97706','#c9372c'];
+  const col=colors[chef.length%colors.length];
+  const av=document.getElementById('f-chef-avatar');
+  const nm=document.getElementById('f-chef-name');
+  if(av){av.textContent=initials;av.style.background=col;}
+  if(nm) nm.textContent=chef||'—';
+}
+
+// ══ USER AVATAR PREVIEW ══
+function updateAvatarPreview(){
+  const name=document.getElementById('nu-name')?.value||'';
+  const parts=name.trim().split(' ');
+  const initials=((parts[0]?.[0]||'')+(parts[1]?.[0]||'')).toUpperCase()||'?';
+  const el=document.getElementById('nu-avatar-preview');
+  if(el) el.textContent=initials;
+}
+function setAvatarColor(color, el){
+  document.querySelectorAll('#admin-users .frow ~ div div[onclick]').forEach(c=>c.style.border='3px solid transparent');
+  el.style.border='3px solid var(--text)';
+  document.getElementById('nu-avatar-color').value=color;
+  const av=document.getElementById('nu-avatar-preview');
+  if(av) av.style.background=color;
+}
+
+function updateTimeline(){
+  const dates=[document.getElementById('f-po')?.value,document.getElementById('f-launch')?.value,
+    document.getElementById('f-param')?.value,document.getElementById('f-recette')?.value,document.getElementById('f-deploy')?.value];
+  dates.forEach((d,i)=>{
+    const dot=document.getElementById('tl'+i);const lbl=document.getElementById('tld'+i);
+    if(!dot||!lbl)return;
+    if(d){lbl.textContent=fD(d);dot.classList.add('on');}else{lbl.textContent='—';dot.className='tlp-dot';}
+  });
+  updateTauxPreview();
+}
+function updateTauxPreview(){
+  const forfait=(document.getElementById('f-forfait')?.value||'').toLowerCase();
+  const budget=parseInt(document.getElementById('f-budget')?.value)||0;
+  const annuel=parseInt(document.getElementById('f-annuel')?.value)||0;
+  const utilJ=parseInt(document.getElementById('f-utiljour')?.value)||globalSettings.defaultUtilisationRate;
+  const po=document.getElementById('f-po')?.value;
+  const deploy=document.getElementById('f-deploy')?.value;
+  const utilWrap=document.getElementById('f-util-wrap');
+  if(utilWrap)utilWrap.style.display=forfait==='licence + utilisation'?'':'none';
+  let taux=0,formula='';
+  if(forfait==='licence'){taux=annuel>0?annuel/365:0;formula=annuel>0?`${fmt(annuel)} annuel ÷ 365 j`:'Renseignez le montant annuel';}
+  else if(forfait==='licence + utilisation'){taux=(annuel>0?annuel/365:0)+utilJ;formula=`(${fmt(annuel)}÷365) + ${fmt(utilJ)}/j utilisation`;}
+  else{if(po&&deploy&&budget>0){const dur=Math.ceil((new Date(deploy)-new Date(po))/86400000)||1;taux=budget/dur;formula=`${fmt(budget)} ÷ ${dur} j (PO→Déploiement)`;}else formula='Renseignez budget, PO et Déploiement';}
+  const v=document.getElementById('tb-val');const f=document.getElementById('tb-formula');
+  if(v)v.textContent=taux>0?fmt(taux)+' / jour':'—';
+  if(f)f.textContent=formula;
+}
+function selInterop(type,el){
+  document.querySelectorAll('.ib').forEach(b=>b.classList.remove('sel'));
+  el.classList.add('sel');document.getElementById('f-interop').value=type;
+}
+
+// ══ COSTS ══
+function renderCosts(){
+  const vp=visibleProjects();
+  const late=vp.filter(p=>p.retard>0);
+  const total=vp.reduce((a,p)=>a+calcCost(p),0);
+  document.getElementById('sc-total').textContent=total>0?Math.round(total/1000)+'K€':'0€';
+  document.getElementById('sc-days').textContent=late.reduce((a,p)=>a+p.retard,0)+' j';
+  const rate=vp.length>0?Math.round(((vp.length-late.length)/vp.length)*100):100;
+  document.getElementById('sc-rate').textContent=rate+'%';
+  document.getElementById('costs-total').textContent=total>0?'− '+fmt(total):'—';
+  const info=document.getElementById('cost-trigger-info');
+  if(info)info.innerHTML=`<span class="badge b-teal" style="font-size:12px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg> ${globalSettings.billingTriggerLabel}</span>`;
+  document.getElementById('costs-tbody').innerHTML=vp.map(p=>{
+    const cost=calcCost(p);const rate=getDailyRate(p);
+    return`<tr onclick="openCardPanel(${p.id})" style="cursor:pointer">
+      <td><div style="font-family:var(--display);font-weight:700">${p.nom}</div><div style="font-size:11.5px;color:var(--muted)">${p.chef}</div></td>
+      <td style="font-size:12.5px">${p.etab}</td>
+      <td><span class="badge ${p.forfait==='Licence'?'b-teal':p.forfait.includes('utilisation')?'b-purple':'b-gray'}">${p.forfait}</span></td>
+      <td style="font-family:var(--mono);font-size:12.5px">${fmt(rate)}</td>
+      <td><span class="${p.retard>0?'badge b-fire':'badge b-ok'}">${p.retard>0?'+'+p.retard+'j':'—'}</span></td>
+      <td style="font-family:var(--mono);font-weight:700;color:${cost>0?'var(--fire)':'var(--ok)'}">${cost>0?'− '+fmt(cost):'—'}</td>
+    </tr>`;
+  }).join('');
+  simCost();
+}
+function simCost(){
+  const b=parseFloat(document.getElementById('sim-b')?.value)||0;
+  const d=parseFloat(document.getElementById('sim-d')?.value)||1;
+  const r=parseFloat(document.getElementById('sim-r')?.value)||0;
+  const el=document.getElementById('sim-res');if(el)el.textContent=(b/d*r)>0?'− '+fmt(b/d*r):'0 €';
+}
+function exportCosts(){
+  const vp=visibleProjects();let csv='Projet;Etablissement;Forfait;Taux/j;Retard (j);Cout retard\n';
+  vp.forEach(p=>{csv+=`${p.nom};${p.etab};${p.forfait};${Math.round(getDailyRate(p))};${p.retard};${Math.round(calcCost(p))}\n`;});
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='calmedica-couts.csv';a.click();
+  showToast('Export téléchargé ✓','calmedica-couts.csv');
+}
+
+// ══ SLACK CONFIG ══
+function initSlackConfig(){
+  const isAdmin = currentUser && currentUser.role === 'admin';
+  // Show/hide sections
+  document.getElementById('slack-admin-section').style.display = isAdmin ? 'block' : 'none';
+  document.getElementById('slack-readonly-section').style.display = isAdmin ? 'none' : 'block';
+  // Pre-fill channel display
+  const ch = globalSettings.slackChannel || '#project-tracker';
+  ['slack-channel-display','slack-channel-display2'].forEach(id=>{
+    const el = document.getElementById(id); if(el) el.textContent = ch;
+  });
+  // Pre-fill input for admin
+  if(isAdmin){
+    const inp = document.getElementById('slack-channel-input');
+    if(inp) inp.value = ch;
+    const thr = document.getElementById('slack-threshold-input');
+    if(thr) thr.value = globalSettings.alertThresholdDays || 7;
+  }
+}
+
+async function saveSlackChannel(){
+  if(!currentUser || currentUser.role !== 'admin'){
+    showToast('Accès refusé','Seul un admin peut modifier le canal');return;
+  }
+  const input = document.getElementById('slack-channel-input');
+  const channel = (input?.value || '').trim();
+  if(!channel){ showToast('Canal requis','Ex: #alertes-projets'); return; }
+  globalSettings.slackChannel = channel;
+  // Persist to Supabase
+  await DB.saveSettings({ slack_channel: channel, updated_at: new Date().toISOString() });
+  // Update all displays
+  ['slack-channel-display','slack-channel-display2'].forEach(id=>{
+    const el = document.getElementById(id); if(el) el.textContent = channel;
+  });
+  showToast('Canal Slack mis à jour ✓', channel);
+}
+
+async function saveSlackThreshold(){
+  if(!currentUser || currentUser.role !== 'admin'){
+    showToast('Accès refusé','Seul un admin peut modifier ce paramètre');return;
+  }
+  const val = parseInt(document.getElementById('slack-threshold-input')?.value) || 7;
+  globalSettings.alertThresholdDays = val;
+  await DB.saveSettings({ alert_threshold_days: val, updated_at: new Date().toISOString() });
+  showToast('Seuil d\'alerte mis à jour ✓', `${val} jours avant deadline`);
+}
+
+function updateAlertCount(){
+  const vp=visibleProjects();
+  const n=vp.filter(p=>p.retard>0||dUntil(p.deploy)<=globalSettings.alertThresholdDays).length;
+  document.getElementById('h-alert-count').textContent=n;
+}
+function renderAlerts(){
+  const vp=visibleProjects();
+  const late=vp.filter(p=>p.retard>0);
+  const risk=vp.filter(p=>p.retard<=0&&dUntil(p.deploy)<=globalSettings.alertThresholdDays&&dUntil(p.deploy)>=0);
+  let html='';
+  late.forEach(p=>{html+=`<div class="alert-row crit"><span class="al-icon" style="color:var(--danger)">●</span><div class="al-body"><div class="al-title">${p.nom}</div><div class="al-sub">Accuse un retard de <strong>${p.retard} jour${p.retard>1?'s':''}</strong> dans le déploiement · ${p.etab}</div></div><button class="btn btn-g" onclick="sendSlackAlert('alert','${p.id}')" style="font-size:11px;padding:4px 9px;flex-shrink:0">Slack <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button></div>`;});
+  risk.forEach(p=>{html+=`<div class="alert-row warn"><span class="al-icon" style="color:var(--warn)">●</span><div class="al-body"><div class="al-title">${p.nom}</div><div class="al-sub">Déploiement dans <strong>${dUntil(p.deploy)} jour${dUntil(p.deploy)>1?'s':''}</strong> · ${p.etab}</div></div><button class="btn btn-g" onclick="sendSlackAlert('alert','${p.id}')" style="font-size:11px;padding:4px 9px;flex-shrink:0">Slack <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button></div>`;});
+  if(!html)html='<div class="alert-row ok"><span class="al-icon" style="color:var(--ok)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><div class="al-body"><div class="al-title">Tous les projets sont dans les délais.</div></div></div>';
+  html+=`<div class="alert-row info" style="margin-top:8px"><span class="al-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span><div class="al-body"><div class="al-title">Rapport du ${fD(dAgo(3))}</div><div class="al-sub">${vp.length} projet${vp.length>1?'s':''} analysé${vp.length>1?'s':''}</div></div></div>`;
+  document.getElementById('alerts-list').innerHTML=html;
+  // Slack preview
+  const firstLate=late[0];
+  const slackEl=document.getElementById('slack-preview');
+  if(slackEl&&firstLate){slackEl.innerHTML=`<span style="color:var(--muted)">${firstLate.nom}</span> — accuse un retard de <span style="color:var(--fire);font-weight:600">${firstLate.retard} jour${firstLate.retard>1?'s':''}</span> dans le déploiement.`;}
+  else if(slackEl) slackEl.textContent='Aucun retard · tous les projets sont dans les délais ✅';
+}
+
+// ══ DOCS ══
+// ══ DOCS ══
+let docFile=null;
+let editingDocId=null;
+
+function getFileIcon(name,type){
+  const ext=(name||'').split('.').pop().toLowerCase();
+  if(ext==='pdf'||(type||'').includes('pdf'))return'📕';
+  if(['doc','docx'].includes(ext))return'📘';
+  if(['png','jpg','jpeg'].includes(ext))return'🖼️';
+  return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>';
+}
+function formatFileSize(bytes){
+  if(!bytes)return'';
+  if(bytes<1024)return bytes+' o';
+  if(bytes<1024*1024)return Math.round(bytes/1024)+' Ko';
+  return(bytes/(1024*1024)).toFixed(1)+' Mo';
+}
+
+function renderDocs(){
+  const el=document.getElementById('docs-grid');if(!el)return;
+  const canEdit=currentUser&&(currentUser.role==='admin'||currentUser.role==='chef');
+  document.getElementById('btn-add-doc').style.display=canEdit?'':'none';
+  if(!docs.length){el.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:40px 20px;color:var(--muted);font-size:13px">Aucun document — cliquez sur "<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Ajouter" pour commencer.</div>';return;}
+  const catColors={process:'#36b0b6',template:'#7c3aed',referentiel:'#059669'};
+  el.innerHTML=docs.map(d=>{
+    const icon=getFileIcon(d.file_name||d.name,d.file_type);
+    const topColor=catColors[d.cat]||'var(--teal)';
+    const hasFile=!!d.file_path;
+    return`<div class="doc-card">
+      <div class="doc-card-top" style="background:${topColor}"></div>
+      <div class="doc-card-body">
+        <div class="doc-icon-wrap" style="background:${topColor}18">${icon}</div>
+        <div class="doc-name" onclick="openDoc('${d.id}')">${d.name}</div>
+        <div class="doc-meta">${d.author||'—'} · ${d.date||'—'}</div>
+        ${hasFile?`<div style="font-size:11px;color:var(--muted2);margin-top:3px">📎 ${d.file_name} ${d.file_size?'· '+formatFileSize(d.file_size):''}</div>`:d.desc?`<div style="font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.4">${d.desc}</div>`:''}
+        <span class="doc-cat" style="background:${topColor}15;color:${topColor}">${d.cat}</span>
+        <div class="doc-card-actions">
+          <button class="doc-action-btn" onclick="openDoc('${d.id}')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> Ouvrir</button>
+          ${canEdit?`<button class="doc-action-btn" onclick="editDoc('${d.id}')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg> Modifier</button><button class="doc-action-btn del" onclick="deleteDoc('${d.id}')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>`:''}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openDoc(id){
+  const d=docs.find(x=>x.id==id);if(!d)return;
+
+  const overlay=document.getElementById('doc-viewer-overlay');
+  const body=document.getElementById('dv-body');
+  const icon=getFileIcon(d.file_name||d.name,d.file_type);
+  const ext=(d.file_name||d.name||'').split('.').pop().toLowerCase();
+  const isImage=['png','jpg','jpeg','gif','webp'].includes(ext);
+  const isPdf=ext==='pdf'||(d.file_type||'').includes('pdf');
+
+  // Set bar info
+  document.getElementById('dv-icon').textContent=icon;
+  document.getElementById('dv-name').textContent=d.name;
+  document.getElementById('dv-type').textContent=(d.file_type||ext||'fichier').toUpperCase().slice(0,10);
+
+  // Build content
+  body.innerHTML='';
+
+  if(d.file_path){
+    const url=`${SUPA_URL}/storage/v1/object/public/documents/${d.file_path}`;
+    // Set download link
+    const dl=document.getElementById('dv-download');
+    dl.href=url;dl.download=d.file_name||d.name;dl.style.display='';
+
+    if(isPdf){
+      // PDF viewer via iframe with Google Docs viewer fallback
+      const iframe=document.createElement('iframe');
+      iframe.src=url+'#toolbar=1&navpanes=0&view=FitH';
+      iframe.style.cssText='width:100%;height:100%;border:none;';
+      // Try native first, fallback to Google Docs viewer
+      iframe.onerror=()=>{ iframe.src=`https://docs.google.com/viewer?url=${encodeURIComponent(url)}&embedded=true`; };
+      body.appendChild(iframe);
+    } else if(isImage){
+      const img=document.createElement('img');
+      img.src=url;
+      img.alt=d.name;
+      img.style.cssText='max-width:92%;max-height:92%;object-fit:contain;border-radius:8px;box-shadow:0 8px 40px rgba(0,0,0,.5);';
+      body.appendChild(img);
+    } else {
+      // Word/other — try Google Docs viewer
+      const iframe=document.createElement('iframe');
+      iframe.src=`https://docs.google.com/viewer?url=${encodeURIComponent(url)}&embedded=true`;
+      iframe.style.cssText='width:100%;height:100%;border:none;';
+      body.appendChild(iframe);
+    }
+  } else if(d.desc&&d.desc.startsWith('http')){
+    // External URL — show in iframe
+    document.getElementById('dv-download').style.display='none';
+    document.getElementById('dv-type').textContent='LIEN';
+    const iframe=document.createElement('iframe');
+    iframe.src=d.desc;
+    iframe.style.cssText='width:100%;height:100%;border:none;';
+    body.appendChild(iframe);
+  } else {
+    // No file — show placeholder
+    document.getElementById('dv-download').style.display='none';
+    body.innerHTML=`<div class="dv-no-preview">
+      <div class="dv-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
+      <div class="dv-msg">${d.name}</div>
+      <div class="dv-sub">${d.desc||'Aucun fichier attaché à ce document.'}</div>
+      <button class="doc-viewer-btn" onclick="closeDocViewer();editDoc('${d.id}')" style="margin:0 auto;background:var(--teal)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg> Ajouter un fichier</button>
+    </div>`;
+  }
+
+  overlay.classList.add('open');
+}
+
+function closeDocViewer(){
+  const overlay=document.getElementById('doc-viewer-overlay');
+  overlay.classList.remove('open');
+  // Clear iframe to stop any loading
+  const body=document.getElementById('dv-body');
+  body.innerHTML='';
+}
+
+function openDocModal(){
+  editingDocId=null;docFile=null;
+  document.getElementById('doc-modal-title').textContent='Ajouter un document';
+  ['nd-name','nd-author','nd-link'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  document.getElementById('nd-cat').value='process';
+  document.getElementById('doc-file-preview').style.display='none';
+  document.getElementById('doc-upload-zone').style.display='';
+  document.getElementById('doc-upload-progress').style.display='none';
+  document.getElementById('doc-file-input').value='';
+  document.getElementById('doc-overlay').classList.add('open');
+}
+
+function editDoc(id){
+  const d=docs.find(x=>x.id==id);if(!d)return;
+  editingDocId=id;docFile=null;
+  document.getElementById('doc-modal-title').textContent='Modifier le document';
+  document.getElementById('nd-name').value=d.name||'';
+  document.getElementById('nd-author').value=d.author||'';
+  document.getElementById('nd-link').value=d.desc||'';
+  document.getElementById('nd-cat').value=d.cat||'process';
+  if(d.file_name){
+    document.getElementById('doc-upload-zone').style.display='none';
+    document.getElementById('doc-file-preview').style.display='flex';
+    document.getElementById('fp-icon').textContent=getFileIcon(d.file_name,d.file_type);
+    document.getElementById('fp-name').textContent=d.file_name;
+    document.getElementById('fp-size').textContent=formatFileSize(d.file_size);
+  } else {
+    document.getElementById('doc-file-preview').style.display='none';
+    document.getElementById('doc-upload-zone').style.display='';
+  }
+  document.getElementById('doc-upload-progress').style.display='none';
+  document.getElementById('doc-overlay').classList.add('open');
+}
+
+async function deleteDoc(id){
+  const d=docs.find(x=>x.id==id);if(!d)return;
+  if(!confirm(`Supprimer "${d.name}" ?\nCette action est irréversible.`))return;
+  if(d.file_path){await fetch(`${SUPA_URL}/storage/v1/object/documents/${d.file_path}`,{method:'DELETE',headers:{'apikey':SUPA_KEY,'Authorization':'Bearer '+SUPA_KEY}});}
+  await supaFetch(`documents?id=eq.${id}`,{method:'DELETE',prefer:''});
+  docs=docs.filter(x=>x.id!=id);
+  renderDocs();showToast('Document supprimé','');
+}
+
+function docDragOver(e){e.preventDefault();document.getElementById('doc-upload-zone').classList.add('drag-over');}
+function docDragLeave(){document.getElementById('doc-upload-zone').classList.remove('drag-over');}
+function docDrop(e){e.preventDefault();document.getElementById('doc-upload-zone').classList.remove('drag-over');const f=e.dataTransfer.files[0];if(f)setDocFile(f);}
+function docFileSelected(e){const f=e.target.files[0];if(f)setDocFile(f);}
+function setDocFile(file){
+  docFile=file;
+  document.getElementById('doc-upload-zone').style.display='none';
+  document.getElementById('doc-file-preview').style.display='flex';
+  document.getElementById('fp-icon').textContent=getFileIcon(file.name,file.type);
+  document.getElementById('fp-name').textContent=file.name;
+  document.getElementById('fp-size').textContent=formatFileSize(file.size);
+  if(!document.getElementById('nd-name').value) document.getElementById('nd-name').value=file.name.replace(/\.[^.]+$/,'');
+}
+function clearDocFile(){
+  docFile=null;
+  document.getElementById('doc-file-preview').style.display='none';
+  document.getElementById('doc-upload-zone').style.display='';
+  document.getElementById('doc-file-input').value='';
+}
+
+async function saveDoc(){
+  const name=document.getElementById('nd-name').value.trim();
+  if(!name){showToast('Titre requis','');return;}
+  const cat=document.getElementById('nd-cat').value;
+  const btn=document.getElementById('doc-save-btn');
+  btn.disabled=true;btn.textContent='Enregistrement...';
+
+  let filePath=null,fileName=null,fileSize=null,fileType=null;
+  if(docFile){
+    document.getElementById('doc-upload-progress').style.display='block';
+    document.getElementById('doc-upload-status').textContent='Upload en cours...';
+    document.getElementById('doc-upload-bar').style.width='30%';
+    const safeName=Date.now()+'-'+docFile.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+    try{
+      const res=await fetch(`${SUPA_URL}/storage/v1/object/documents/${safeName}`,{
+        method:'POST',
+        headers:{'apikey':SUPA_KEY,'Authorization':'Bearer '+SUPA_KEY,'Content-Type':docFile.type,'x-upsert':'true'},
+        body:docFile
+      });
+      if(res.ok){filePath=safeName;fileName=docFile.name;fileSize=docFile.size;fileType=docFile.type;
+        document.getElementById('doc-upload-bar').style.width='100%';
+        document.getElementById('doc-upload-status').textContent='Upload terminé ✓';}
+      else{showToast('Erreur upload','Réessayez');}
+    }catch(e){showToast('Erreur upload',e.message);}
+  }
+
+  const docData={name,category:cat,
+    author:document.getElementById('nd-author').value||'Anonyme',
+    doc_date:new Date().toISOString().split('T')[0],
+    icon:getFileIcon(fileName||name,fileType),
+    description:document.getElementById('nd-link').value,
+    ...(filePath&&{file_path:filePath,file_name:fileName,file_size:fileSize,file_type:fileType})
+  };
+
+  if(editingDocId){
+    await supaFetch(`documents?id=eq.${editingDocId}`,{method:'PATCH',body:JSON.stringify(docData)});
+    const idx=docs.findIndex(x=>x.id==editingDocId);
+    if(idx>=0){const ex=docs[idx];docs[idx]={...ex,name,cat,author:docData.author,date:docData.doc_date,icon:docData.icon,desc:docData.description,file_path:filePath||ex.file_path,file_name:fileName||ex.file_name,file_size:fileSize||ex.file_size,file_type:fileType||ex.file_type};}
+    showToast('Document mis à jour ✓',name);
+  } else {
+    const result=await DB.upsertDoc(docData);
+    docs.push({id:result&&result[0]?result[0].id:Date.now(),name,cat,author:docData.author,date:docData.doc_date,icon:docData.icon,desc:docData.description,file_path:filePath,file_name:fileName,file_size:fileSize,file_type:fileType});
+    showToast('Document ajouté ✓',name);
+  }
+  btn.disabled=false;btn.textContent='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> Enregistrer';
+  editingDocId=null;docFile=null;closeDocModal();renderDocs();
+}
+
+function closeDocModal(){document.getElementById('doc-overlay').classList.remove('open');}
+function closeDocIfBg(e){if(e.target===document.getElementById('doc-overlay'))closeDocModal();}
+
+
+
+// ══ ADMIN ══
+function openAdmin(){
+  document.getElementById('admin-overlay').classList.add('open');
+  renderAdminUsers();
+  initAdminUI();
+  initAdminParams();
+}
+function closeAdmin(){document.getElementById('admin-overlay').classList.remove('open');}
+function closeAdminIfBg(e){if(e.target===document.getElementById('admin-overlay'))closeAdmin();}
+function showAdminTab(tab,btn){
+  document.querySelectorAll('.m-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+  ['billing','users','params'].forEach(t=>{const el=document.getElementById('admin-'+t);if(el)el.classList.toggle('view-hidden',t!==tab);});
+}
+function updateBillingExpl(){
+  const v=document.getElementById('admin-trigger').value;
+  const explMap={
+    po:'Calmedica encaisse dès la <b>signature du PO</b>. Taux = Budget ÷ (PO→Déploiement). Tout retard = revenus perdus.',
+    launch:'Calmedica encaisse à partir du <b>lancement</b>. Taux = Budget ÷ (PO→Déploiement). Retards post-lancement impactent.',
+    recette:'Calmedica encaisse à partir de la <b>recette validée</b>. Les retards post-recette sont les plus coûteux.',
+    deploy:'Calmedica encaisse à partir du <b>Déploiement</b>. Taux = Budget ÷ (PO→Déploiement). Chaque jour de retard = 1 taux journalier perdu.',
+  };
+  const el=document.getElementById('billing-expl');if(el)el.innerHTML=explMap[v]||'';
+}
+async function saveBilling(){
+  const sel=document.getElementById('admin-trigger');
+  const labels={po:'Signature / Réception du PO',launch:'Réunion de lancement',recette:'Validation recette',deploy:'Déploiement (go-live)'};
+  globalSettings.billingTrigger=sel.value;
+  globalSettings.billingTriggerLabel=labels[sel.value];
+  globalSettings.defaultDailyRate=parseInt(document.getElementById('admin-rate').value)||1200;
+  globalSettings.defaultUtilisationRate=parseInt(document.getElementById('admin-util').value)||150;
+  globalSettings.alertThresholdDays=parseInt(document.getElementById('admin-alert').value)||7;
+  await DB.saveSettings({
+    billing_trigger:globalSettings.billingTrigger,
+    billing_trigger_label:globalSettings.billingTriggerLabel,
+    alert_threshold_days:globalSettings.alertThresholdDays,
+    default_daily_rate:globalSettings.defaultDailyRate,
+    default_utilisation_rate:globalSettings.defaultUtilisationRate,
+    updated_at:new Date().toISOString()
+  });
+  showToast('✓ Paramètres appliqués à tous les projets',`Facturation : ${globalSettings.billingTriggerLabel}`);
+  renderCosts();renderAlerts();updateAlertCount();
+}
+function initAdminUI(){
+  const sel=document.getElementById('admin-trigger');if(sel){sel.value=globalSettings.billingTrigger;updateBillingExpl();}
+  ['admin-rate','admin-util','admin-alert'].forEach((id,i)=>{
+    const el=document.getElementById(id);
+    if(el)el.value=[globalSettings.defaultDailyRate,globalSettings.defaultUtilisationRate,globalSettings.alertThresholdDays][i];
+  });
+}
+
+function initAdminParams(){
+  const pm=document.getElementById('admin-param-offset');
+  const dm=document.getElementById('admin-deploy-offset');
+  if(pm){ pm.value=globalSettings.paramOffsetMonths||2; pm.oninput=updateOffsetPreview; }
+  if(dm){ dm.value=globalSettings.deployOffsetMonths||4; dm.oninput=updateOffsetPreview; }
+  updateOffsetPreview();
+}
+
+function updateOffsetPreview(){
+  const pm=parseInt(document.getElementById('admin-param-offset')?.value)||2;
+  const dm=parseInt(document.getElementById('admin-deploy-offset')?.value)||4;
+  const pp=document.getElementById('admin-param-preview');
+  const dp=document.getElementById('admin-deploy-preview');
+  if(pp) pp.textContent=`+${pm}m`;
+  if(dp) dp.textContent=`+${dm}m`;
+}
+
+async function saveTimelineOffsets(){
+  const pm=parseInt(document.getElementById('admin-param-offset')?.value)||2;
+  const dm=parseInt(document.getElementById('admin-deploy-offset')?.value)||4;
+  globalSettings.paramOffsetMonths=pm;
+  globalSettings.deployOffsetMonths=dm;
+  await DB.saveSettings({
+    param_offset_months:pm,
+    deploy_offset_months:dm,
+    updated_at:new Date().toISOString()
+  });
+  showToast('Durées enregistrées ✓',`Paramétrage +${pm}m · Déploiement +${dm}m`);
+}
+function renderAdminUsers(){
+  const roleLabel={admin:'Admin',chef:'Chef de projet',lecteur:'Lecteur'};
+  const roleBadge={admin:'b-purple',chef:'b-teal',lecteur:'b-gray'};
+  const isAdmin=currentUser&&currentUser.role==='admin';
+  document.getElementById('admin-utbody').innerHTML=usersList.map((u,i)=>`<tr>
+    <td><div style="display:flex;align-items:center;gap:9px">
+      <div style="width:30px;height:30px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;font-family:var(--display);flex-shrink:0">${u.initials}</div>
+      <div><div style="font-weight:500;font-size:13px">${u.name}</div><div style="font-size:11.5px;color:var(--muted)">${u.email}</div></div>
+    </div></td>
+    <td>
+      ${isAdmin&&u.email!==currentUser.email
+        ? `<select onchange="changeUserRole(${i},this.value)" style="border:1.5px solid var(--border);border-radius:var(--r);padding:5px 9px;font-size:12.5px;font-family:var(--font);color:var(--text);background:#fff;cursor:pointer;outline:none">
+            <option value="admin" ${u.role==='admin'?'selected':''}>Admin</option>
+            <option value="chef" ${u.role==='chef'?'selected':''}>Chef de projet</option>
+            <option value="lecteur" ${u.role==='lecteur'?'selected':''}>Lecteur</option>
+          </select>`
+        : `<span class="badge ${roleBadge[u.role]}">${roleLabel[u.role]}</span>`
+      }
+    </td>
+    <td style="font-size:12px;color:var(--muted)">${u.projets||'—'}</td>
+    <td>${isAdmin&&u.email!==currentUser.email
+      ? `<button class="btn btn-d" onclick="removeUser(${i})" style="font-size:11px;padding:4px 9px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="12" height="12" style="display:inline-block;vertical-align:middle;flex-shrink:0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>`
+      : u.email===currentUser.email?'<span style="font-size:11px;color:var(--muted2)">Vous</span>':'—'}
+    </td>
+  </tr>`).join('');
+}
+
+async function changeUserRole(i, newRole){
+  if(!currentUser||currentUser.role!=='admin'){showToast('Accès refusé','Seul un admin peut modifier les rôles');return;}
+  const u=usersList[i];
+  u.role=newRole;
+  if(u.id) await supaFetch(`users?id=eq.${u.id}`,{method:'PATCH',body:JSON.stringify({role:newRole})});
+  renderAdminUsers();
+  showToast('Rôle mis à jour ✓',`${u.name} → ${{admin:'Admin',chef:'Chef de projet',lecteur:'Lecteur'}[newRole]}`);
+}
+
+
+async function addUser(){
+  const name=document.getElementById('nu-name').value.trim();if(!name)return;
+  const parts=name.split(' ');
+  const userData={
+    name, role:document.getElementById('nu-role').value,
+    email:document.getElementById('nu-email').value,
+    initials:(parts[0][0]+(parts[1]?.[0]||'')).toUpperCase(),
+    projets:'—'
+  };
+  const result=await DB.upsertUser(userData);
+  if(result&&result[0]) userData.id=result[0].id;
+  usersList.push(userData);
+  renderAdminUsers();
+  document.getElementById('nu-name').value='';
+  document.getElementById('nu-email').value='';
+  showToast('Utilisateur ajouté ✓',name);
+}
+async function removeUser(i){
+  if(usersList[i].email===currentUser.email){showToast('Impossible','Vous ne pouvez pas vous supprimer vous-même');return;}
+  if(usersList[i].id) await DB.deleteUser(usersList[i].id);
+  usersList.splice(i,1);renderAdminUsers();showToast('Utilisateur supprimé','');
+}
+
+// ══ TOAST ══
+let tt;
+function showToast(title,sub){
+  const t=document.getElementById('toast');
+  document.getElementById('t-title').textContent=title;
+  document.getElementById('t-sub').textContent=sub;
+  t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+// ══ KEYBOARD ══
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    closeCardPanel();closeProjectForm();closeAdmin();closeDocModal();closeDocViewer();
+  }
+});
+
+// ══ BOOT ══
+document.getElementById('li-email').value='admin@calmedica.fr';
+document.getElementById('li-pwd').value='admin123';
+</script>
+</body>
+</html>
